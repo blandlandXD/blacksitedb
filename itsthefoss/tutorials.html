@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#8c75e0" />
+    <title>Tech Tutorials - ITsJustFoss</title>
+    <style>
+        :root{
+            --accent:#00ff88;--accent-plus:#4FC3F7; --muted:#b8b8b8; --bg:#262626; --card:rgba(140, 117, 224, 0.9);
+            --text-primary:#ffffff; --text-secondary:#f0f0f0; --text-muted:#cccccc;
+            --border:#555555; --hover:#a085e8;
+            --max-width:1200px; 
+        }
+        *{box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#262626;background-image:url(background-image.jpg);background-repeat:no-repeat;background-size:100% 100%;background-attachment:fixed;color:var(--text-primary);margin:0;line-height:1.5}
+        .site{max-width:var(--max-width);margin:0 auto;padding:20px}
+        header{display:flex;align-items:center;gap:15px;margin-bottom:20px;background:var(--card);padding:12px 20px;border-radius:12px;border:1px solid var(--border)}
+        .logo{font-weight:800;color:var(--accent);font-size:1.2rem;text-shadow:0 0 8px rgba(0,255,136,0.3);flex-shrink:0}
+        nav{display:flex;gap:15px;margin-left:20px}
+        nav a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s ease;border-bottom:2px solid transparent;white-space:nowrap}
+        nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+        nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+        .search{border:1px solid var(--accent-plus);padding:8px 12px;border-radius:20px;background:var(--card);color:var(--accent-plus);font-size:0.9rem;width:220px;flex-shrink:1}
+        .search::placeholder{color:var(--text-muted)}
+        .filter-dropdown{position:relative;display:inline-block;flex-shrink:0}
+        .filter-select{background:var(--card);border:1px solid var(--accent-plus);color:var(--accent-plus);padding:6px 10px;border-radius:18px;font-size:0.85rem;cursor:pointer;appearance:none;padding-right:25px;min-width:130px}
+        .filter-select:focus{outline:none;border-color:var(--accent-plus)}
+        .init-search-btn{background:var(--accent);color:#000;border:0;padding:6px 12px;border-radius:18px;cursor:pointer;font-weight:600;font-size:0.85rem;transition:all 0.3s ease;margin-left:8px;flex-shrink:0}
+        .init-search-btn:hover{background:#00cc6a;transform:scale(1.05)}
+
+        /* Mobile navigation toggle */
+        .nav-toggle{display:none;background:none;border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;padding:5px}
+        .nav-mobile{display:none}
+
+        .page-header{background:var(--card);padding:20px 25px;border-radius:12px;border:1px solid var(--border);margin-bottom:25px;text-align:center}
+        .page-header h1{margin:0;font-size:2rem;color:var(--text-primary);font-weight:700}
+        .page-header p{margin:10px 0 0 0;color:var(--text-muted);font-size:1.1rem}
+
+        .search-controls{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);margin-bottom:20px;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+        .search-controls input{flex:1;min-width:250px}
+        .search-controls select{min-width:150px}
+
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px;margin-top:20px}
+        .card-link{text-decoration:none;color:inherit;display:block}
+        .card{background:var(--card);padding:22px;border-radius:12px;border:1px solid var(--border);transition:all 0.3s ease;cursor:pointer;position:relative}
+        .card-link:hover .card{transform:translateY(-5px);box-shadow:0 8px 25px rgba(140,117,224,0.3);background:var(--hover)}
+        .card h3{margin:8px 0;font-size:1.2rem;color:var(--text-primary);font-weight:600}
+        .card .meta{font-size:0.85rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+        .card .excerpt{color:var(--text-muted);font-size:0.95rem;line-height:1.4;margin:12px 0}
+        .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+        .card .tag{background:rgba(0,255,136,0.1);color:var(--accent);padding:4px 8px;border-radius:12px;font-size:0.8rem;border:1px solid rgba(0,255,136,0.3)}
+        .read-btn{background:var(--accent);color:#000;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600;display:inline-block;margin-top:12px;transition:all 0.3s ease;width:100%;text-align:center}
+        .read-btn:hover{background:#00cc6a;transform:scale(1.02)}
+        .difficulty{display:inline-flex;gap:4px;align-items:center;background:rgba(79,195,247,0.1);padding:4px 10px;border-radius:999px;color:var(--accent-plus);font-weight:600;border:1px solid rgba(79,195,247,0.3);font-size:0.85rem}
+        .tutorial-stats{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:0.8rem;color:var(--text-muted)}
+        .featured-badge{position:absolute;top:15px;right:15px;background:var(--accent);color:#000;padding:4px 8px;border-radius:12px;font-size:0.7rem;font-weight:600}
+
+        footer{margin-top:40px;padding:20px 0;color:var(--text-muted);font-size:0.9rem;text-align:center;border-top:1px solid var(--border)}
+
+        /* Pagination Styles */
+        .pagination-container{margin:30px 0;text-align:center}
+        .pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:15px}
+        .page-btn{background:var(--card);border:1px solid var(--border);color:var(--text-primary);padding:8px 16px;border-radius:8px;cursor:pointer;transition:all 0.3s ease;font-size:0.9rem}
+        .page-btn:hover:not(:disabled){background:var(--hover);transform:translateY(-2px)}
+        .page-btn:disabled{opacity:0.5;cursor:not-allowed}
+        .page-numbers{display:flex;gap:5px}
+        .page-number{background:var(--card);border:1px solid var(--border);color:var(--text-primary);padding:8px 12px;border-radius:6px;cursor:pointer;transition:all 0.3s ease;font-size:0.9rem;min-width:40px}
+        .page-number:hover{background:var(--hover)}
+        .page-number.active{background:var(--accent);color:#000;font-weight:600}
+        .pagination-info{color:var(--text-muted);font-size:0.85rem}
+
+        /* Mobile-first responsive design */
+        @media (max-width:768px){
+            .site{padding:10px}
+            header{flex-direction:column;gap:10px;padding:12px 15px}
+            .logo{font-size:1.1rem}
+            .nav-toggle{display:block}
+            nav{display:none;width:100%;flex-direction:column;gap:8px;margin-top:10px;margin-left:0}
+            nav.nav-mobile{display:flex}
+            nav a{font-size:0.85rem;padding:8px 12px;background:rgba(255,255,255,0.05);border-radius:15px;text-align:center;display:block}
+            
+            .search-controls{flex-direction:column;align-items:stretch}
+            .search-controls input, .search-controls select{width:100%;min-width:none}
+            .init-search-btn{width:100%;padding:10px}
+            
+            .page-header{padding:15px;text-align:center}
+            .page-header h1{font-size:1.5rem}
+            .page-header p{font-size:1rem}
+            
+            .grid{grid-template-columns:1fr;gap:15px}
+            .card{padding:15px}
+            .tutorial-stats{flex-direction:column;align-items:flex-start;gap:4px}
+            .featured-badge{position:static;margin-bottom:8px;display:inline-block}
+        }
+    </style>
+</head>
+<body>
+<div class="site">
+    <header>
+        <div class="logo">ITsJustFoss</div>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="desktop.html">Software</a>
+            <a href="apks.html">APKs</a>
+            <a href="tutorials.html" class="active">Tutorials</a>
+        </nav>
+        <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">☰</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;margin-left:auto">
+            <input class="search" id="searchInput" placeholder="Search tutorials..." />
+            <div class="filter-dropdown">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">📚 All Topics</option>
+                    <option value="android">📱 Android</option>
+                    <option value="web-dev">🌐 Web Dev</option>
+                    <option value="linux">🐧 Linux</option>
+                    <option value="security">🛡️ Security</option>
+                    <option value="programming">💻 Programming</option>
+                    <option value="tools">🔧 Tools</option>
+                </select>
+            </div>
+            <button class="init-search-btn" onclick="initSearch()">🔍</button>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>📚 Tech Tutorials & Guides</h1>
+        <p>Step-by-step tutorials for developers, tech enthusiasts, and beginners</p>
+    </div>
+
+    <div class="search-controls">
+        <input class="search" id="searchInput2" placeholder="Search by title, technology, or skill level..." />
+        <select class="filter-select" id="difficultyFilter">
+            <option value="all">All Difficulty Levels</option>
+            <option value="beginner">🟢 Beginner</option>
+            <option value="intermediate">🟡 Intermediate</option>
+            <option value="advanced">🔴 Advanced</option>
+            <option value="expert">⚫ Expert</option>
+        </select>
+        <button class="init-search-btn" onclick="initDifficultyFilter()">Filter Tutorials</button>
+    </div>
+
+    <section class="grid" id="tutorialGrid">
+        <a href="tutorial.html?id=android-app-kotlin" class="card-link" data-category="android" data-difficulty="beginner">
+            <article class="card">
+                <div class="featured-badge">🔥 Popular</div>
+                <div class="meta">
+                    <span>Android Development • Beginner</span>
+                    <div class="difficulty">🟢 Easy</div>
+                </div>
+                <h3>🤖 Build Your First Android App with Kotlin</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 45 min read</span>
+                    <span>👥 12.5K views</span>
+                    <span>📅 Updated 3 days ago</span>
+                </div>
+                <p class="excerpt">Complete beginner's guide to creating an Android app from scratch using Android Studio and Kotlin. Includes UI design, basic functionality, and publishing tips.</p>
+                <div class="tags">
+                    <span class="tag">Kotlin</span>
+                    <span class="tag">Android Studio</span>
+                    <span class="tag">Mobile Development</span>
+                    <span class="tag">Beginner Friendly</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="cinema-hd-installation-tutorial.html" class="card-link" data-category="android" data-difficulty="beginner">
+            <article class="card">
+                <div class="featured-badge">🎬 Streaming</div>
+                <div class="meta">
+                    <span>Streaming Apps • Beginner</span>
+                    <div class="difficulty">🟢 Easy</div>
+                </div>
+                <h3>🎭 How to Install Cinema HD APK - Complete Guide</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 15 min read</span>
+                    <span>👥 8.2K views</span>
+                    <span>📅 Updated Today</span>
+                </div>
+                <p class="excerpt">Step-by-step installation guide for Cinema HD APK on Firestick, Android TV, Windows PC, and Linux. Includes safety tips, troubleshooting, and optimization.</p>
+                <div class="tags">
+                    <span class="tag">Cinema HD</span>
+                    <span class="tag">Firestick</span>
+                    <span class="tag">Android TV</span>
+                    <span class="tag">Streaming</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=react-typescript" class="card-link" data-category="web-dev" data-difficulty="intermediate">
+            <article class="card">
+                <div class="meta">
+                    <span>Web Development • Intermediate</span>
+                    <div class="difficulty">🟡 Medium</div>
+                </div>
+                <h3>⚛️ React + TypeScript: Modern Web App Development</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 1h 20min read</span>
+                    <span>👥 8.2K views</span>
+                    <span>📅 Updated 1 week ago</span>
+                </div>
+                <p class="excerpt">Learn to build scalable web applications using React with TypeScript, including state management, API integration, and deployment strategies.</p>
+                <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">API Integration</span>
+                    <span class="tag">State Management</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=linux-commands" class="card-link" data-category="linux" data-difficulty="beginner">
+            <article class="card">
+                <div class="meta">
+                    <span>Linux • Beginner</span>
+                    <div class="difficulty">🟢 Easy</div>
+                </div>
+                <h3>🐧 Linux Terminal Mastery: Essential Commands</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 35 min read</span>
+                    <span>👥 15.7K views</span>
+                    <span>📅 Updated 5 days ago</span>
+                </div>
+                <p class="excerpt">Master the Linux command line with this comprehensive guide covering file operations, text processing, system monitoring, and productivity tips.</p>
+                <div class="tags">
+                    <span class="tag">Command Line</span>
+                    <span class="tag">File Operations</span>
+                    <span class="tag">System Admin</span>
+                    <span class="tag">Productivity</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=security-web-app" class="card-link" data-category="security" data-difficulty="intermediate">
+            <article class="card">
+                <div class="featured-badge">🛡️ Security</div>
+                <div class="meta">
+                    <span>Cybersecurity • Intermediate</span>
+                    <div class="difficulty">🟡 Medium</div>
+                </div>
+                <h3>🔐 Secure Your Web App: Authentication & Authorization</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 55 min read</span>
+                    <span>👥 6.8K views</span>
+                    <span>📅 Updated 2 days ago</span>
+                </div>
+                <p class="excerpt">Implement robust security measures including JWT authentication, OAuth integration, password hashing, and protection against common vulnerabilities.</p>
+                <div class="tags">
+                    <span class="tag">JWT</span>
+                    <span class="tag">OAuth</span>
+                    <span class="tag">Password Security</span>
+                    <span class="tag">Web Security</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=microservices-docker" class="card-link" data-category="programming" data-difficulty="advanced">
+            <article class="card">
+                <div class="meta">
+                    <span>Programming • Advanced</span>
+                    <div class="difficulty">🔴 Hard</div>
+                </div>
+                <h3>🚀 Microservices Architecture with Docker & Kubernetes</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 2h 15min read</span>
+                    <span>👥 4.3K views</span>
+                    <span>📅 Updated 1 week ago</span>
+                </div>
+                <p class="excerpt">Design and deploy scalable microservices using containerization, orchestration, service mesh, and monitoring in production environments.</p>
+                <div class="tags">
+                    <span class="tag">Docker</span>
+                    <span class="tag">Kubernetes</span>
+                    <span class="tag">Microservices</span>
+                    <span class="tag">DevOps</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=vscode-setup" class="card-link" data-category="tools" data-difficulty="beginner">
+            <article class="card">
+                <div class="meta">
+                    <span>Development Tools • Beginner</span>
+                    <div class="difficulty">🟢 Easy</div>
+                </div>
+                <h3>⚙️ VS Code Setup for Maximum Productivity</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 25 min read</span>
+                    <span>👥 18.9K views</span>
+                    <span>📅 Updated 4 days ago</span>
+                </div>
+                <p class="excerpt">Configure Visual Studio Code with the best extensions, themes, and settings for web development, debugging, and team collaboration.</p>
+                <div class="tags">
+                    <span class="tag">VS Code</span>
+                    <span class="tag">Extensions</span>
+                    <span class="tag">Configuration</span>
+                    <span class="tag">Productivity</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=custom-android-rom" class="card-link" data-category="android" data-difficulty="advanced">
+            <article class="card">
+                <div class="meta">
+                    <span>Android • Advanced</span>
+                    <div class="difficulty">🔴 Hard</div>
+                </div>
+                <h3>🔧 Custom Android ROM Development Guide</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 3h 45min read</span>
+                    <span>👥 2.1K views</span>
+                    <span>📅 Updated 6 days ago</span>
+                </div>
+                <p class="excerpt">Learn to build custom Android ROMs from AOSP source code, including kernel compilation, device tree configuration, and feature implementation.</p>
+                <div class="tags">
+                    <span class="tag">AOSP</span>
+                    <span class="tag">Kernel Development</span>
+                    <span class="tag">ROM Building</span>
+                    <span class="tag">Device Trees</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=portfolio-website" class="card-link" data-category="web-dev" data-difficulty="beginner">
+            <article class="card">
+                <div class="featured-badge">⭐ Editor's Pick</div>
+                <div class="meta">
+                    <span>Web Development • Beginner</span>
+                    <div class="difficulty">🟢 Easy</div>
+                </div>
+                <h3>🌐 Create a Portfolio Website with HTML, CSS & JavaScript</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 1h 5min read</span>
+                    <span>👥 22.4K views</span>
+                    <span>📅 Updated 2 days ago</span>
+                </div>
+                <p class="excerpt">Build a stunning personal portfolio website from scratch with responsive design, smooth animations, and interactive elements. Perfect for beginners!</p>
+                <div class="tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Responsive Design</span>
+                </div>
+            </article>
+        </a>
+
+        <a href="tutorial.html?id=python-automation" class="card-link" data-category="programming" data-difficulty="intermediate">
+            <article class="card">
+                <div class="meta">
+                    <span>Python • Intermediate</span>
+                    <div class="difficulty">🟡 Medium</div>
+                </div>
+                <h3>🐍 Python Automation: Scripts for Daily Tasks</h3>
+                <div class="tutorial-stats">
+                    <span>⏱️ 1h 30min read</span>
+                    <span>👥 9.2K views</span>
+                    <span>📅 Updated 1 week ago</span>
+                </div>
+                <p class="excerpt">Automate repetitive tasks with Python scripts including file organization, web scraping, email automation, and system monitoring tools.</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Scripting</span>
+                    <span class="tag">Productivity</span>
+                </div>
+            </article>
+        </a>
+    </section>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-container">
+        <div class="pagination">
+            <button class="page-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+        </div>
+        <div class="pagination-info">
+            <span id="pageInfo">Showing 1-9 of 9 tutorials</span>
+        </div>
+    </div>
+
+    <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px">
+            <div>© 2025 ITsJustFoss — Your trusted source for tech tutorials and guides</div>
+            <div style="display:flex;gap:20px">
+                <a href="#" style="color:var(--accent);text-decoration:none">Privacy Policy</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">Terms</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">Contact</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">DMCA</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+// Pagination variables
+let currentPage = 1;
+const cardsPerPage = 9;
+let filteredCards = [];
+let allCards = [];
+
+function initSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const searchTerm = searchInput.value.toLowerCase();
+    const selectedCategory = categoryFilter.value;
+    const selectedDifficulty = difficultyFilter ? difficultyFilter.value : 'all';
+    
+    filterTutorials(searchTerm, selectedCategory, selectedDifficulty);
+}
+
+function initDifficultyFilter() {
+    const searchInput2 = document.getElementById('searchInput2');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const searchTerm = searchInput2.value.toLowerCase();
+    const selectedDifficulty = difficultyFilter.value;
+    const selectedCategory = categoryFilter ? categoryFilter.value : 'all';
+    
+    filterTutorials(searchTerm, selectedCategory, selectedDifficulty);
+}
+
+function filterTutorials(searchTerm = '', category = 'all', difficulty = 'all') {
+    allCards = Array.from(document.querySelectorAll('.card-link'));
+    
+    // Filter cards based on search criteria
+    filteredCards = allCards.filter(cardLink => {
+        const card = cardLink.querySelector('.card');
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const excerpt = card.querySelector('.excerpt').textContent.toLowerCase();
+        const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase()).join(' ');
+        const cardCategory = cardLink.getAttribute('data-category');
+        const cardDifficulty = cardLink.getAttribute('data-difficulty');
+        
+        const matchesSearch = !searchTerm || title.includes(searchTerm) || excerpt.includes(searchTerm) || tags.includes(searchTerm);
+        const matchesCategory = category === 'all' || cardCategory === category;
+        const matchesDifficulty = difficulty === 'all' || cardDifficulty === difficulty;
+        
+        return matchesSearch && matchesCategory && matchesDifficulty;
+    });
+    
+    currentPage = 1; // Reset to first page after filtering
+    displayPage(currentPage);
+    updatePagination();
+    
+    console.log(`Found ${filteredCards.length} tutorials matching criteria`);
+}
+
+// Pagination functions
+function displayPage(page) {
+    // Hide all cards first
+    allCards.forEach(card => {
+        card.style.display = 'none';
+    });
+    
+    // Calculate start and end indices
+    const startIndex = (page - 1) * cardsPerPage;
+    const endIndex = startIndex + cardsPerPage;
+    
+    // Show cards for current page
+    const cardsToShow = filteredCards.slice(startIndex, endIndex);
+    cardsToShow.forEach(card => {
+        card.style.display = 'block';
+    });
+    
+    // Update page info
+    const totalCards = filteredCards.length;
+    const startItem = totalCards > 0 ? startIndex + 1 : 0;
+    const endItem = Math.min(endIndex, totalCards);
+    document.getElementById('pageInfo').textContent = `Showing ${startItem}-${endItem} of ${totalCards} tutorials`;
+}
+
+function updatePagination() {
+    const totalPages = Math.ceil(filteredCards.length / cardsPerPage);
+    const pageNumbers = document.getElementById('pageNumbers');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    // Clear existing page numbers
+    pageNumbers.innerHTML = '';
+    
+    // Create page number buttons
+    for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('div');
+        pageBtn.className = 'page-number';
+        pageBtn.textContent = i;
+        pageBtn.onclick = () => goToPage(i);
+        
+        if (i === currentPage) {
+            pageBtn.classList.add('active');
+        }
+        
+        pageNumbers.appendChild(pageBtn);
+    }
+    
+    // Update prev/next buttons
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+}
+
+function changePage(direction) {
+    const totalPages = Math.ceil(filteredCards.length / cardsPerPage);
+    const newPage = currentPage + direction;
+    
+    if (newPage >= 1 && newPage <= totalPages) {
+        goToPage(newPage);
+    }
+}
+
+function goToPage(page) {
+    currentPage = page;
+    displayPage(currentPage);
+    updatePagination();
+    
+    // Scroll to top of grid
+    document.getElementById('tutorialGrid').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Initialize pagination on page load
+document.addEventListener('DOMContentLoaded', function() {
+    allCards = Array.from(document.querySelectorAll('.card-link'));
+    filteredCards = [...allCards]; // Initially show all cards
+    displayPage(1);
+    updatePagination();
+});
+
+// Enter key search
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        initSearch();
+    }
+});
+
+// Real-time filtering
+document.getElementById('searchInput').addEventListener('input', function() {
+    const categoryFilter = document.getElementById('categoryFilter');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const selectedDifficulty = difficultyFilter ? difficultyFilter.value : 'all';
+    filterTutorials(this.value.toLowerCase(), categoryFilter.value, selectedDifficulty);
+});
+
+document.getElementById('categoryFilter').addEventListener('change', function() {
+    const searchInput = document.getElementById('searchInput');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const selectedDifficulty = difficultyFilter ? difficultyFilter.value : 'all';
+    filterTutorials(searchInput.value.toLowerCase(), this.value, selectedDifficulty);
+});
+
+// Add event listeners for the second search controls section
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput2 = document.getElementById('searchInput2');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    
+    if (searchInput2) {
+        searchInput2.addEventListener('input', function() {
+            const categoryFilter = document.getElementById('categoryFilter');
+            const selectedCategory = categoryFilter ? categoryFilter.value : 'all';
+            filterTutorials(this.value.toLowerCase(), selectedCategory, difficultyFilter.value);
+        });
+    }
+    
+    if (difficultyFilter) {
+        difficultyFilter.addEventListener('change', function() {
+            const searchInput2 = document.getElementById('searchInput2');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const searchTerm = searchInput2 ? searchInput2.value.toLowerCase() : '';
+            const selectedCategory = categoryFilter ? categoryFilter.value : 'all';
+            filterTutorials(searchTerm, selectedCategory, this.value);
+        });
+    }
+});
+
+// Mobile navigation toggle
+function toggleMobileNav() {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.nav-toggle');
+    
+    if (nav.classList.contains('nav-mobile')) {
+        nav.classList.remove('nav-mobile');
+        toggle.innerHTML = '☰';
+    } else {
+        nav.classList.add('nav-mobile');
+        toggle.innerHTML = '✕';
+    }
+}
+
+// Close mobile nav when clicking outside
+document.addEventListener('click', function(e) {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.nav-toggle');
+    
+    if (window.innerWidth <= 768 && nav.classList.contains('nav-mobile') && 
+        !nav.contains(e.target) && !toggle.contains(e.target)) {
+        nav.classList.remove('nav-mobile');
+        toggle.innerHTML = '☰';
+    }
+});
+</script>
+</body>
+</html>

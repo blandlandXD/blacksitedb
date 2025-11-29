@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 17: Supporting Other Operating Systems - CompTIA A+ Tutorial</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/presentation.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-desktop"></i>
+                    <h1>CompTIA A+ Tutorial</h1>
+                </div>
+                <div class="nav-actions">
+                    <button class="search-toggle" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="video-mode-toggle" id="videoModeToggle">
+                        <i class="fas fa-video"></i>
+                        Video Mode
+                    </button>
+                    <button class="video-mode-toggle" onclick="startChapterPresentation('017')" style="background: rgba(255, 215, 0, 0.2); border-color: rgba(255, 215, 0, 0.3);">
+                        <i class="fas fa-presentation-screen"></i>
+                        Presentation
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="chapter-nav">
+                <a href="../016/index.html">← Previous: Chapter 16</a> | 
+                <a href="../../index.html">Back to Home</a> | 
+                <span>Chapter 17: Supporting Other Operating Systems</span> | 
+                <a href="../018/index.html">Next: Chapter 18 →</a>
+            </div>
+
+            <div class="chapter-page">
+                <h1 class="chapter-title">Chapter 17: Supporting Other Operating Systems</h1>
+                <p class="chapter-subtitle">Mastering Linux and macOS Administration for IT Professionals</p>
+
+                <div class="video-prompts">
+                    <h4><i class="fas fa-video"></i> Video Content Prompts</h4>
+                    <ul>
+                        <li>Demonstrate Linux command-line navigation and file management</li>
+                        <li>Show package management with APT and DNF across different distributions</li>
+                        <li>Explore macOS system administration and unique features</li>
+                        <li>Cover network configuration and troubleshooting in both systems</li>
+                        <li>Compare cross-platform IT support strategies and best practices</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <!-- Section 17.1: Linux Features -->
+                    <section class="content-block">
+                        <h2 class="section-title">
+                            <i class="fab fa-linux"></i>
+                            17.1 Linux Features
+                        </h2>
+
+                        <div class="subsection">
+                            <h3>17.1.1 Shells, Terminals, and Consoles</h3>
+                            <p>A CompTIA A+ technician should be capable of supporting diverse operating system environments. While this course focuses primarily on Microsoft Windows, understanding Linux and other systems is essential for comprehensive IT support.</p>
+                            
+                            <p>The <strong>kernel</strong> is the core software component of an operating system that manages hardware and enables communication between software and hardware. A <strong>Linux distribution (distro)</strong> combines the Linux kernel with a package manager, software repository, and customizable shells, utilities, and applications.</p>
+
+                            <div class="highlight-box">
+                                <h4>Bootloaders</h4>
+                                <p>Before the operating system loads, a bootloader initializes the system and is responsible for loading the kernel into memory. Common Linux bootloaders include:</p>
+                                <ul>
+                                    <li><strong>GRUB (GRand Unified Bootloader):</strong> Most common modern bootloader</li>
+                                    <li><strong>LILO (Linux Loader):</strong> Older bootloader still in use</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Shells and Terminals:</strong></p>
+                            <p>A shell provides a command-line environment for users to interact with the OS and applications. Popular Linux shells include <strong>bash</strong>, <strong>zsh</strong>, and <strong>ksh (Korn shell)</strong>, each offering features like command history, tab completion, and syntax highlighting.</p>
+
+                            <p>The terminal and shell communicate via a <strong>teletype (tty)</strong> device, handling text input and output through separate streams:</p>
+                            <ul>
+                                <li><strong>stdin (0):</strong> Captures keyboard input for processing</li>
+                                <li><strong>stdout (1):</strong> Displays data generated by the shell</li>
+                                <li><strong>stderr (2):</strong> Outputs error information</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Desktop Environments:</strong> Linux distros intended for client PCs usually start with a graphical desktop environment powered by Xorg. Popular environments include GNOME, KDE, Cinnamon, and Xfce.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.2 Command Interface</h3>
+                            <p>Linux commands follow a standard format:</p>
+                            <ul>
+                                <li><strong>Command:</strong> The executable name or path</li>
+                                <li><strong>Options:</strong> Switches that modify behavior (single letters with -, words with --)</li>
+                                <li><strong>Arguments:</strong> Values like file names that the command operates on</li>
+                                <li><strong>Pipes (|):</strong> Redirect output of one command to another</li>
+                                <li><strong>Semicolon (;):</strong> Execute multiple commands sequentially</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <strong>Case Sensitivity:</strong> In Linux, commands, parameters, and file/directory names are all case-sensitive. Typing incorrect capitalization will result in errors.
+                            </div>
+
+                            <p><strong>Help System:</strong></p>
+                            <ul>
+                                <li>Use <code>--help</code> option to view command function and syntax</li>
+                                <li>Use <code>man command</code> to access detailed manual pages</li>
+                                <li>Pipe help output to <code>more</code> for easier reading: <code>ls --help | more</code></li>
+                            </ul>
+
+                            <p><strong>Text Editors:</strong></p>
+                            <ul>
+                                <li><strong>nano:</strong> Simple editor similar to Windows Notepad</li>
+                                <li><strong>vi/vim:</strong> Advanced editor with command and insert modes</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.3 Navigation Commands</h3>
+                            <p>In Linux, everything is represented as a file within a unified file system. Unlike Windows drive letters, Linux uses a hierarchical structure starting at the root (<code>/</code>).</p>
+
+                            <div class="highlight-box">
+                                <h4>Key Navigation Commands</h4>
+                                <ul>
+                                    <li><strong>pwd:</strong> Display current working directory</li>
+                                    <li><strong>cd:</strong> Change directory</li>
+                                    <li><strong>ls:</strong> List directory contents</li>
+                                    <li><strong>cat:</strong> Display file contents</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Common Usage Examples:</strong></p>
+                            <ul>
+                                <li><code>cd /etc</code> - Change to absolute path</li>
+                                <li><code>cd documents</code> - Change to relative path</li>
+                                <li><code>cd ..</code> - Move to parent directory</li>
+                                <li><code>ls -la /etc</code> - Detailed listing with hidden files</li>
+                                <li><code>cat file | more</code> - View file with paging</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.4 Search Commands</h3>
+                            <p>Linux provides powerful search capabilities for both files and file contents.</p>
+
+                            <p><strong>find Command:</strong> Searches for files using criteria</p>
+                            <ul>
+                                <li><code>find /home -name "*.txt"</code> - Find all .txt files in /home</li>
+                                <li><code>find . -size +1M</code> - Find files larger than 1MB</li>
+                                <li><code>find /var -user apache</code> - Find files owned by apache user</li>
+                            </ul>
+
+                            <p><strong>grep Command:</strong> Searches file contents using patterns</p>
+                            <ul>
+                                <li><code>grep -i "error" /var/log/messages</code> - Case-insensitive search</li>
+                                <li><code>ls -l | grep audit</code> - Filter directory listing</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Metacharacters and Escaping:</strong> Use backslash (\), single quotes (''), or double quotes ("") to escape special characters in search strings.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.5 Filesystem Management</h3>
+                            <p>Linux uses a hierarchical directory structure starting at root (/). Key management tools include:</p>
+
+                            <ul>
+                                <li><strong>mount:</strong> Attach filesystems to directory hierarchy</li>
+                                <li><strong>/etc/fstab:</strong> Configuration file for automatic mounting</li>
+                                <li><strong>fsck:</strong> Check and repair filesystem integrity</li>
+                            </ul>
+
+                            <p>Example fstab entry:</p>
+                            <code>/dev/sda1 / ext4 defaults 0 1</code>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.6 File Management Commands</h3>
+                            <p>Essential commands for manipulating files and directories:</p>
+
+                            <div class="info-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Command</th>
+                                            <th>Purpose</th>
+                                            <th>Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>cp</td>
+                                            <td>Copy files/directories</td>
+                                            <td><code>cp file1.txt file2.txt</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>mv</td>
+                                            <td>Move/rename files</td>
+                                            <td><code>mv oldfile.txt newfile.txt</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>rm</td>
+                                            <td>Remove files/directories</td>
+                                            <td><code>rm -r directory/</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>df</td>
+                                            <td>Display disk free space</td>
+                                            <td><code>df -h</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>du</td>
+                                            <td>Display disk usage</td>
+                                            <td><code>du -sh directory/</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="warning-box">
+                                <strong>Caution:</strong> Use <code>rm -r</code> with extreme care as Linux commands do not prompt for confirmation and there's no undo.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.7 User Account Management</h3>
+                            <p>Linux user management involves several key concepts and commands:</p>
+
+                            <p><strong>Privilege Escalation Commands:</strong></p>
+                            <ul>
+                                <li><strong>su:</strong> Switch user accounts, typically to root</li>
+                                <li><strong>sudo:</strong> Execute commands with superuser privileges</li>
+                            </ul>
+
+                            <p><strong>User Management Commands:</strong></p>
+                            <ul>
+                                <li><code>useradd, usermod, userdel</code> - Add, modify, delete users</li>
+                                <li><code>passwd</code> - Change passwords</li>
+                                <li><code>groupadd, groupmod, groupdel</code> - Manage groups</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Configuration Files:</strong> User settings are stored in /etc/passwd, groups in /etc/group, and encrypted passwords in /etc/shadow.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.1.8 File Permissions Commands</h3>
+                            <p>Linux file permissions control access through three rights: read (r), write (w), and execute (x) for owner, group, and others.</p>
+
+                            <div class="highlight-box">
+                                <h4>Permission Examples</h4>
+                                <ul>
+                                    <li><code>drwxr-xr-x</code> - Directory with full owner access, read/execute for group and others</li>
+                                    <li><code>-rwxr-xr--</code> - File with full owner access, read/execute for group, read for others</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Octal Permission Values:</strong></p>
+                            <ul>
+                                <li>4 = Read, 2 = Write, 1 = Execute</li>
+                                <li>Common combinations: 755 (rwxr-xr-x), 644 (rw-r--r--), 600 (rw-------)</li>
+                            </ul>
+
+                            <p><strong>Permission Commands:</strong></p>
+                            <ul>
+                                <li><code>chmod 755 file.txt</code> - Change permissions using octal</li>
+                                <li><code>chown user:group file.txt</code> - Change ownership</li>
+                                <li><code>chgrp group file.txt</code> - Change group ownership</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Section 17.2: Package and Network Management -->
+                    <section class="content-block">
+                        <h2 class="section-title">
+                            <i class="fas fa-network-wired"></i>
+                            17.2 Package and Network Management
+                        </h2>
+
+                        <div class="subsection">
+                            <h3>17.2.1 Package Management Commands</h3>
+                            <p>Linux software is distributed as source code or pre-compiled packages. Package managers handle installation, updates, and dependencies:</p>
+
+                            <div class="highlight-box">
+                                <h4>Major Package Managers</h4>
+                                <ul>
+                                    <li><strong>APT (Advanced Packaging Tool):</strong> Debian-based systems (.deb packages)</li>
+                                    <li><strong>DNF (Dandified YUM):</strong> Red Hat-based systems (.rpm packages)</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>APT Commands:</strong></p>
+                            <ul>
+                                <li><code>apt update</code> - Refresh package information</li>
+                                <li><code>apt upgrade</code> - Upgrade all packages</li>
+                                <li><code>apt install package-name</code> - Install new application</li>
+                            </ul>
+
+                            <p><strong>DNF Commands:</strong></p>
+                            <ul>
+                                <li><code>dnf check-update</code> - Check for available updates</li>
+                                <li><code>dnf update</code> - Upgrade all packages</li>
+                                <li><code>dnf install package-name</code> - Install application</li>
+                                <li><code>dnf remove package-name</code> - Remove application</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.2.2 Process Monitoring Commands</h3>
+                            <p>Every Linux process receives a unique Process ID (PID) for identification and management.</p>
+
+                            <div class="info-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Command</th>
+                                            <th>Purpose</th>
+                                            <th>Key Features</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>ps</td>
+                                            <td>Display process table</td>
+                                            <td>Static snapshot of running processes</td>
+                                        </tr>
+                                        <tr>
+                                            <td>top</td>
+                                            <td>Interactive process viewer</td>
+                                            <td>Real-time, sortable, can terminate processes</td>
+                                        </tr>
+                                        <tr>
+                                            <td>systemctl</td>
+                                            <td>Control systemd services</td>
+                                            <td>Start, stop, enable, disable services</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p><strong>Top Command Shortcuts:</strong></p>
+                            <ul>
+                                <li><kbd>M</kbd> - Sort by memory usage</li>
+                                <li><kbd>P</kbd> - Sort by CPU usage</li>
+                                <li><kbd>u</kbd> - Filter by user</li>
+                                <li><kbd>q</kbd> - Quit</li>
+                            </ul>
+
+                            <p><strong>Systemctl Examples:</strong></p>
+                            <ul>
+                                <li><code>systemctl start apache2</code> - Start service immediately</li>
+                                <li><code>systemctl enable apache2</code> - Enable service at boot</li>
+                                <li><code>systemctl status apache2</code> - Check service status</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.2.3 Network Management Commands</h3>
+                            <p>Modern Linux distributions use various approaches for network configuration, from traditional methods to NetworkManager.</p>
+
+                            <div class="highlight-box">
+                                <h4>Key Network Commands</h4>
+                                <ul>
+                                    <li><strong>ip:</strong> Modern replacement for ifconfig and route</li>
+                                    <li><strong>ping:</strong> Test network connectivity</li>
+                                    <li><strong>dig:</strong> DNS lookup tool</li>
+                                    <li><strong>curl:</strong> Transfer data from servers</li>
+                                    <li><strong>traceroute:</strong> Trace network path</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>IP Command Examples:</strong></p>
+                            <ul>
+                                <li><code>ip addr show</code> - Display network interfaces</li>
+                                <li><code>ip link set enp0s3 up</code> - Enable network interface</li>
+                                <li><code>ip route show</code> - Display routing table</li>
+                            </ul>
+
+                            <p><strong>Important Configuration Files:</strong></p>
+                            <ul>
+                                <li><strong>/etc/hosts:</strong> Local hostname to IP mapping</li>
+                                <li><strong>/etc/resolv.conf:</strong> DNS server configuration</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.2.4 Backup and Scheduling Commands</h3>
+                            <p>Linux uses the <strong>cron</strong> scheduling service for automated tasks like backups and maintenance.</p>
+
+                            <p><strong>Crontab Management:</strong></p>
+                            <ul>
+                                <li><code>crontab -l</code> - List scheduled jobs</li>
+                                <li><code>crontab -e</code> - Edit scheduled jobs</li>
+                                <li><code>crontab -r</code> - Remove all scheduled jobs</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <h4>Crontab Syntax</h4>
+                                <p><code>mm hh dd MM weekday command</code></p>
+                                <ul>
+                                    <li><strong>mm:</strong> Minutes (0-59)</li>
+                                    <li><strong>hh:</strong> Hours (0-23)</li>
+                                    <li><strong>dd:</strong> Day of month (1-31)</li>
+                                    <li><strong>MM:</strong> Month (1-12)</li>
+                                    <li><strong>weekday:</strong> Day of week (0-7)</li>
+                                </ul>
+                                
+                                <p><strong>Example:</strong> <code>15 02 * * 5 /usr/bin/backup.sh</code><br>
+                                Runs backup script at 2:15 AM every Friday</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 17.3: macOS Features -->
+                    <section class="content-block">
+                        <h2 class="section-title">
+                            <i class="fab fa-apple"></i>
+                            17.3 macOS Features
+                        </h2>
+
+                        <div class="subsection">
+                            <h3>17.3.1 Interface Features</h3>
+                            <p>macOS provides a distinctive graphical interface with unique elements that differentiate it from Windows systems.</p>
+
+                            <div class="highlight-box">
+                                <h4>Key Interface Elements</h4>
+                                <ul>
+                                    <li><strong>Menu Bar:</strong> Always present at top of screen, displays commands for active window</li>
+                                    <li><strong>Apple Menu:</strong> Located left of menu bar, provides system options</li>
+                                    <li><strong>Dock:</strong> Bottom-screen launcher similar to Windows taskbar</li>
+                                    <li><strong>Spotlight Search:</strong> System-wide search tool (⌘+Space)</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Advanced Features:</strong></p>
+                            <ul>
+                                <li><strong>Terminal:</strong> Command-line environment using Z shell (zsh) by default</li>
+                                <li><strong>Mission Control:</strong> Window and desktop management (F3 key)</li>
+                                <li><strong>Multiple Displays:</strong> Support for multiple desktops with different backgrounds</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.3.2 System Folders and Finder</h3>
+                            <p>macOS organizes system resources in specific directories with defined purposes:</p>
+
+                            <div class="info-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Folder</th>
+                                            <th>Purpose</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>/Applications</td>
+                                            <td>System-wide applications for all users</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/Library</td>
+                                            <td>System-wide resources and settings</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/System</td>
+                                            <td>Core macOS files (system-managed)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>/Users</td>
+                                            <td>Individual user account folders</td>
+                                        </tr>
+                                        <tr>
+                                            <td>~/Library</td>
+                                            <td>User-specific application data (hidden)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p><strong>Finder:</strong> The macOS equivalent of Windows File Explorer, providing file system navigation and management capabilities.</p>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.3.3 Security and User Management</h3>
+                            <p>macOS implements comprehensive security features including user account management and system protection.</p>
+
+                            <p><strong>Account Types:</strong></p>
+                            <ul>
+                                <li><strong>Administrator Account:</strong> Created during installation</li>
+                                <li><strong>Guest User Account:</strong> Optional limited-access account</li>
+                                <li><strong>Apple ID Integration:</strong> Links local accounts to Apple services</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <h4>Security Features</h4>
+                                <ul>
+                                    <li><strong>Privacy & Security:</strong> Configure app permissions and analytics</li>
+                                    <li><strong>Keychain:</strong> Password management across devices</li>
+                                    <li><strong>FileVault:</strong> Full-disk encryption protection</li>
+                                    <li><strong>iCloud Keychain:</strong> Sync passwords across Apple devices</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.3.4 iCloud and Continuity</h3>
+                            <p>Apple's ecosystem integration provides seamless connectivity between devices and cloud services.</p>
+
+                            <p><strong>iCloud Services:</strong></p>
+                            <ul>
+                                <li><strong>iCloud Drive:</strong> File storage and synchronization</li>
+                                <li><strong>FaceTime:</strong> Video/audio calling service</li>
+                                <li><strong>iMessage:</strong> Messaging service across Apple devices</li>
+                                <li><strong>Mail, Contacts, Calendar:</strong> PIM synchronization</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Continuity Features:</strong> Handoff, Universal Clipboard, Continuity Camera, Phone Calls/SMS, Instant Hotspot, Auto Unlock, and AirDrop for seamless device integration.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.3.5 App Installation and Management</h3>
+                            <p>macOS supports multiple methods for software installation and management.</p>
+
+                            <p><strong>Installation Methods:</strong></p>
+                            <ul>
+                                <li><strong>App Store:</strong> Centralized platform for free and paid applications</li>
+                                <li><strong>Direct Downloads:</strong> Vendor websites for non-App Store software</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <h4>File Types</h4>
+                                <ul>
+                                    <li><strong>.dmg:</strong> Disk image files for simple installations</li>
+                                    <li><strong>.pkg:</strong> Package files for complex installations</li>
+                                    <li><strong>.app:</strong> Application directories in /Applications</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Security Considerations:</strong></p>
+                            <ul>
+                                <li>Default installation limited to App Store and identified developers</li>
+                                <li>Antivirus software available (Avira, Avast, Sophos)</li>
+                                <li>Corporate enrollment in mobile device management systems</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>17.3.6 System Maintenance and Troubleshooting</h3>
+                            <p>macOS includes built-in tools for system maintenance, updates, and problem resolution.</p>
+
+                            <p><strong>Update Management:</strong></p>
+                            <ul>
+                                <li><strong>App Store Updates:</strong> Automatic daily checks for app updates</li>
+                                <li><strong>macOS Updates:</strong> System Settings > Software Update</li>
+                                <li><strong>Rapid Security Response (RSR):</strong> Fast security patches</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <h4>Troubleshooting Tools</h4>
+                                <ul>
+                                    <li><strong>Force Quit:</strong> ⌘+Option+Esc to close unresponsive apps</li>
+                                    <li><strong>Recovery Menu:</strong> ⌘+R during boot for system recovery</li>
+                                    <li><strong>Time Machine:</strong> Comprehensive backup and restore solution</li>
+                                    <li><strong>Disk Utility:</strong> Disk verification, repair, and formatting</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Time Machine Backup:</strong></p>
+                            <ul>
+                                <li>Automatic backups to external drives (APFS or HFS+)</li>
+                                <li>Hourly (24 hours), daily (past month), weekly (all previous)</li>
+                                <li>Timeline interface for file restoration</li>
+                                <li>Local snapshots when backup drive disconnected</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="chapter-nav">
+                    <a href="../016/index.html">← Previous: Chapter 16</a> | 
+                    <a href="../../index.html">Back to Home</a> | 
+                    <span>Chapter 17: Supporting Other Operating Systems</span> | 
+                    <a href="../018/index.html">Next: Chapter 18 →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-desktop"></i>
+                    <span>CompTIA A+ Tutorial</span>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 CompTIA A+ Certification Tutorial. Created for educational purposes.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#8c75e0" />
+    <title>Desktop Software - ITsJustFoss</title>
+    <style>
+        :root{
+            --accent:#00ff88;--accent-plus:#4FC3F7; --muted:#b8b8b8; --bg:#262626; --card:rgba(140, 117, 224, 0.9);
+            --text-primary:#ffffff; --text-secondary:#f0f0f0; --text-muted:#cccccc;
+            --border:#555555; --hover:#a085e8;
+            --max-width:1200px; 
+        }
+        *{box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#262626;background-image:url(background-image.jpg);background-repeat:no-repeat;background-size:100% 100%;background-attachment:fixed;color:var(--text-primary);margin:0;line-height:1.5}
+        .site{max-width:var(--max-width);margin:0 auto;padding:20px}
+        header{display:flex;align-items:center;gap:15px;margin-bottom:20px;background:var(--card);padding:12px 20px;border-radius:12px;border:1px solid var(--border)}
+        .logo{font-weight:800;color:var(--accent);font-size:1.2rem;text-shadow:0 0 8px rgba(0,255,136,0.3);flex-shrink:0}
+        nav{display:flex;gap:15px;margin-left:20px}
+        nav a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s ease;border-bottom:2px solid transparent;white-space:nowrap}
+        nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+        nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+        .search{border:1px solid var(--accent-plus);padding:8px 12px;border-radius:20px;background:var(--card);color:var(--accent-plus);font-size:0.9rem;width:220px;flex-shrink:1}
+        .search::placeholder{color:var(--text-muted)}
+        .filter-dropdown{position:relative;display:inline-block;flex-shrink:0}
+        .filter-select{background:var(--card);border:1px solid var(--accent-plus);color:var(--accent-plus);padding:6px 10px;border-radius:18px;font-size:0.85rem;cursor:pointer;appearance:none;padding-right:25px;min-width:130px}
+        .filter-select:focus{outline:none;border-color:var(--accent-plus)}
+        .init-search-btn{background:var(--accent);color:#000;border:0;padding:6px 12px;border-radius:18px;cursor:pointer;font-weight:600;font-size:0.85rem;transition:all 0.3s ease;margin-left:8px;flex-shrink:0}
+        .init-search-btn:hover{background:#00cc6a;transform:scale(1.05)}
+
+        /* Mobile navigation toggle */
+        .nav-toggle{display:none;background:none;border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;padding:5px}
+        .nav-mobile{display:none}
+
+        .page-header{background:var(--card);padding:20px 25px;border-radius:12px;border:1px solid var(--border);margin-bottom:25px;text-align:center}
+        .page-header h1{margin:0;font-size:2rem;color:var(--text-primary);font-weight:700}
+        .page-header p{margin:10px 0 0 0;color:var(--text-muted);font-size:1.1rem}
+
+        .search-controls{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);margin-bottom:20px;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+        .search-controls input{flex:1;min-width:250px}
+        .search-controls select{min-width:150px}
+
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:20px}
+        .card{background:var(--card);padding:22px;border-radius:12px;border:1px solid var(--border);transition:all 0.3s ease;cursor:pointer}
+        .card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(140,117,224,0.3);background:var(--hover)}
+        .card h3{margin:8px 0;font-size:1.2rem;color:var(--text-primary);font-weight:600}
+        .card .meta{font-size:0.85rem;color:var(--text-muted);font-weight:600;margin-bottom:8px}
+        .card .excerpt{color:var(--text-muted);font-size:0.95rem;line-height:1.4;margin:12px 0}
+        .card .features{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+        .card .feature-tag{background:rgba(0,255,136,0.1);color:var(--accent);padding:4px 8px;border-radius:12px;font-size:0.8rem;border:1px solid rgba(0,255,136,0.3)}
+        .download-btn{background:var(--accent);color:#000;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600;display:inline-block;margin-top:12px;transition:all 0.3s ease;width:100%;text-align:center}
+        .download-btn:hover{background:#00cc6a;transform:scale(1.02)}
+        .rating{display:inline-flex;gap:6px;align-items:center;background:rgba(0,255,136,0.1);padding:4px 10px;border-radius:999px;color:var(--accent);font-weight:600;border:1px solid rgba(0,255,136,0.3);font-size:0.85rem}
+
+        footer{margin-top:40px;padding:20px 0;color:var(--text-muted);font-size:0.9rem;text-align:center;border-top:1px solid var(--border)}
+
+        /* Mobile-first responsive design */
+        @media (max-width:768px){
+            .site{padding:10px}
+            header{flex-direction:column;gap:10px;padding:12px 15px}
+            .logo{font-size:1.1rem}
+            .nav-toggle{display:block}
+            nav{display:none;width:100%;flex-direction:column;gap:8px;margin-top:10px;margin-left:0}
+            nav.nav-mobile{display:flex}
+            nav a{font-size:0.85rem;padding:8px 12px;background:rgba(255,255,255,0.05);border-radius:15px;text-align:center;display:block}
+            
+            .search-controls{flex-direction:column;align-items:stretch}
+            .search-controls input, .search-controls select{width:100%;min-width:none}
+            .init-search-btn{width:100%;padding:10px}
+            
+            .page-header{padding:15px;text-align:center}
+            .page-header h1{font-size:1.5rem}
+            .page-header p{font-size:1rem}
+            
+            .grid{grid-template-columns:1fr;gap:15px}
+            .card{padding:15px}
+        }
+    </style>
+</head>
+<body>
+<div class="site">
+    <header>
+        <div class="logo">ITsJustFoss</div>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="desktop.html" class="active">Software</a>
+            <a href="apks.html">APKs</a>
+            <a href="tutorials.html">Tutorials</a>
+        </nav>
+        <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">☰</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;margin-left:auto">
+            <input class="search" id="searchInput" placeholder="Search desktop software..." />
+            <div class="filter-dropdown">
+                <select class="filter-select" id="platformFilter">
+                    <option value="all">💻 All Platforms</option>
+                    <option value="windows">🪟 Windows</option>
+                    <option value="mac">🍎 Mac</option>
+                    <option value="linux">🐧 Linux</option>
+                    <option value="cross-platform">🌐 Cross-Platform</option>
+                </select>
+            </div>
+            <button class="init-search-btn" onclick="initSearch()">🔍</button>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>💻 Desktop Software Collection</h1>
+        <p>Discover powerful desktop applications for Windows, Mac, and Linux</p>
+    </div>
+
+    <div class="search-controls">
+        <input class="search" placeholder="Search by name, category, or feature..." />
+        <select class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="productivity">📊 Productivity</option>
+            <option value="development">💻 Development</option>
+            <option value="media">🎵 Media & Design</option>
+            <option value="utilities">🔧 Utilities</option>
+            <option value="games">🎮 Games</option>
+            <option value="security">🛡️ Security</option>
+        </select>
+        <button class="init-search-btn">Filter Results</button>
+    </div>
+
+    <section class="grid" id="softwareGrid">
+        <article class="card" data-category="development" data-platform="cross-platform">
+            <div class="meta">Development • Cross-Platform • Free</div>
+            <h3>🖥️ Visual Studio Code</h3>
+            <div class="rating">4.9 ★ Editor's Choice</div>
+            <p class="excerpt">Lightweight but powerful source code editor with IntelliSense, debugging, and Git integration.</p>
+            <div class="features">
+                <span class="feature-tag">Extensions</span>
+                <span class="feature-tag">Git Integration</span>
+                <span class="feature-tag">IntelliSense</span>
+                <span class="feature-tag">Multi-Language</span>
+            </div>
+            <a href="#" class="download-btn">Download for Windows/Mac/Linux</a>
+        </article>
+
+        <article class="card" data-category="productivity" data-platform="cross-platform">
+            <div class="meta">Productivity • Cross-Platform • Free</div>
+            <h3>📝 LibreOffice Suite</h3>
+            <div class="rating">4.7 ★ Open Source</div>
+            <p class="excerpt">Complete office suite with Writer, Calc, Impress, and more. Microsoft Office compatible.</p>
+            <div class="features">
+                <span class="feature-tag">Word Processing</span>
+                <span class="feature-tag">Spreadsheets</span>
+                <span class="feature-tag">Presentations</span>
+                <span class="feature-tag">MS Office Compatible</span>
+            </div>
+            <a href="#" class="download-btn">Download Suite</a>
+        </article>
+
+        <article class="card" data-category="media" data-platform="cross-platform">
+            <div class="meta">Media Player • Cross-Platform • Free</div>
+            <h3>🎵 VLC Media Player</h3>
+            <div class="rating">4.8 ★ Universal Player</div>
+            <p class="excerpt">Plays virtually any video or audio format. No codecs needed, built-in streaming support.</p>
+            <div class="features">
+                <span class="feature-tag">All Formats</span>
+                <span class="feature-tag">Streaming</span>
+                <span class="feature-tag">Subtitle Support</span>
+                <span class="feature-tag">No Ads</span>
+            </div>
+            <a href="#" class="download-btn">Download VLC</a>
+        </article>
+
+        <article class="card" data-category="utilities" data-platform="windows">
+            <div class="meta">System Utility • Windows • Free</div>
+            <h3>🧹 CCleaner</h3>
+            <div class="rating">4.5 ★ System Cleaner</div>
+            <p class="excerpt">Clean junk files, registry errors, and optimize your Windows PC performance.</p>
+            <div class="features">
+                <span class="feature-tag">Disk Cleanup</span>
+                <span class="feature-tag">Registry Fix</span>
+                <span class="feature-tag">Privacy Protection</span>
+                <span class="feature-tag">Startup Manager</span>
+            </div>
+            <a href="#" class="download-btn">Download for Windows</a>
+        </article>
+
+        <article class="card" data-category="development" data-platform="cross-platform">
+            <div class="meta">IDE • Cross-Platform • Free</div>
+            <h3>☕ IntelliJ IDEA Community</h3>
+            <div class="rating">4.8 ★ Developer Favorite</div>
+            <p class="excerpt">Powerful IDE for Java, Kotlin, and more with intelligent coding assistance.</p>
+            <div class="features">
+                <span class="feature-tag">Java/Kotlin</span>
+                <span class="feature-tag">Smart Completion</span>
+                <span class="feature-tag">Refactoring</span>
+                <span class="feature-tag">Version Control</span>
+            </div>
+            <a href="#" class="download-btn">Download Community Edition</a>
+        </article>
+
+        <article class="card" data-category="media" data-platform="cross-platform">
+            <div class="meta">Image Editor • Cross-Platform • Free</div>
+            <h3>🎨 GIMP</h3>
+            <div class="rating">4.6 ★ Photo Editor</div>
+            <p class="excerpt">Professional image manipulation and photo retouching with advanced tools.</p>
+            <div class="features">
+                <span class="feature-tag">Photo Editing</span>
+                <span class="feature-tag">Layers</span>
+                <span class="feature-tag">Filters</span>
+                <span class="feature-tag">Plugin Support</span>
+            </div>
+            <a href="#" class="download-btn">Download GIMP</a>
+        </article>
+
+        <article class="card" data-category="security" data-platform="windows">
+            <div class="meta">Antivirus • Windows • Free</div>
+            <h3>🛡️ Windows Defender</h3>
+            <div class="rating">4.4 ★ Built-in Security</div>
+            <p class="excerpt">Microsoft's built-in antivirus with real-time protection and cloud-based security.</p>
+            <div class="features">
+                <span class="feature-tag">Real-time Scan</span>
+                <span class="feature-tag">Cloud Protection</span>
+                <span class="feature-tag">Firewall</span>
+                <span class="feature-tag">No Cost</span>
+            </div>
+            <a href="#" class="download-btn">Already Installed</a>
+        </article>
+
+        <article class="card" data-category="utilities" data-platform="cross-platform">
+            <div class="meta">Archive Tool • Cross-Platform • Free</div>
+            <h3>📦 7-Zip</h3>
+            <div class="rating">4.7 ★ Compression Tool</div>
+            <p class="excerpt">High compression ratio file archiver supporting multiple formats with AES-256 encryption.</p>
+            <div class="features">
+                <span class="feature-tag">High Compression</span>
+                <span class="feature-tag">Multiple Formats</span>
+                <span class="feature-tag">Encryption</span>
+                <span class="feature-tag">Command Line</span>
+            </div>
+            <a href="#" class="download-btn">Download 7-Zip</a>
+        </article>
+    </section>
+
+    <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px">
+            <div>© 2025 ITsJustFoss — Your trusted source for desktop software downloads</div>
+            <div style="display:flex;gap:20px">
+                <a href="#" style="color:var(--accent);text-decoration:none">Privacy Policy</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">Terms</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">Contact</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">DMCA</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+function initSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const platformFilter = document.getElementById('platformFilter');
+    const searchTerm = searchInput.value.toLowerCase();
+    const selectedPlatform = platformFilter.value;
+    
+    filterSoftware(searchTerm, selectedPlatform);
+}
+
+function filterSoftware(searchTerm = '', platform = 'all') {
+    const cards = document.querySelectorAll('.card');
+    let visibleCount = 0;
+    
+    cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const excerpt = card.querySelector('.excerpt').textContent.toLowerCase();
+        const cardPlatform = card.getAttribute('data-platform');
+        
+        const matchesSearch = !searchTerm || title.includes(searchTerm) || excerpt.includes(searchTerm);
+        const matchesPlatform = platform === 'all' || cardPlatform === platform || cardPlatform === 'cross-platform';
+        
+        if (matchesSearch && matchesPlatform) {
+            card.style.display = 'block';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    console.log(`Found ${visibleCount} software matching criteria`);
+}
+
+// Enter key search
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        initSearch();
+    }
+});
+
+// Real-time filtering
+document.getElementById('searchInput').addEventListener('input', function() {
+    const platformFilter = document.getElementById('platformFilter');
+    filterSoftware(this.value.toLowerCase(), platformFilter.value);
+});
+
+document.getElementById('platformFilter').addEventListener('change', function() {
+    const searchInput = document.getElementById('searchInput');
+    filterSoftware(searchInput.value.toLowerCase(), this.value);
+});
+
+// Mobile navigation toggle
+function toggleMobileNav() {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.nav-toggle');
+    
+    if (nav.classList.contains('nav-mobile')) {
+        nav.classList.remove('nav-mobile');
+        toggle.innerHTML = '☰';
+    } else {
+        nav.classList.add('nav-mobile');
+        toggle.innerHTML = '✕';
+    }
+}
+
+// Close mobile nav when clicking outside
+document.addEventListener('click', function(e) {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.nav-toggle');
+    
+    if (window.innerWidth <= 768 && nav.classList.contains('nav-mobile') && 
+        !nav.contains(e.target) && !toggle.contains(e.target)) {
+        nav.classList.remove('nav-mobile');
+        toggle.innerHTML = '☰';
+    }
+});
+</script>
+</body>
+</html>

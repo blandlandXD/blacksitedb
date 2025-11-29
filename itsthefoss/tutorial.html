@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#8c75e0" />
+    <title id="pageTitle">Tutorial - ITsJustFoss</title>
+    <style>
+        :root{
+            --accent:#00ff88;--accent-plus:#4FC3F7; --muted:#b8b8b8; --bg:#262626; --card:rgba(140, 117, 224, 0.9);
+            --text-primary:#ffffff; --text-secondary:#f0f0f0; --text-muted:#cccccc;
+            --border:#555555; --hover:#a085e8;
+            --max-width:1200px; 
+        }
+        *{box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#262626;background-image:url(background-image.jpg);background-repeat:no-repeat;background-size:100% 100%;background-attachment:fixed;color:var(--text-primary);margin:0;line-height:1.6}
+        .site{max-width:var(--max-width);margin:0 auto;padding:20px}
+        header{display:flex;align-items:center;gap:15px;margin-bottom:20px;background:var(--card);padding:12px 20px;border-radius:12px;border:1px solid var(--border)}
+        .logo{font-weight:800;color:var(--accent);font-size:1.2rem;text-shadow:0 0 8px rgba(0,255,136,0.3);flex-shrink:0}
+        nav{display:flex;gap:15px;margin-left:20px}
+        nav a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s ease;border-bottom:2px solid transparent;white-space:nowrap}
+        nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+        nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+        /* Mobile navigation toggle */
+        .nav-toggle{display:none;background:none;border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;padding:5px}
+        .nav-mobile{display:none}
+
+        .breadcrumb{margin-bottom:20px;font-size:0.9rem;color:var(--text-muted)}
+        .breadcrumb a{color:var(--accent-plus);text-decoration:none}
+        .breadcrumb a:hover{text-decoration:underline}
+
+        .tutorial-header{background:var(--card);padding:30px;border-radius:12px;border:1px solid var(--border);margin-bottom:25px}
+        .tutorial-meta{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin-bottom:15px;font-size:0.85rem;color:var(--text-muted)}
+        .tutorial-title{margin:0 0 15px 0;font-size:2.2rem;color:var(--text-primary);font-weight:700;line-height:1.2}
+        .tutorial-description{font-size:1.1rem;color:var(--text-secondary);margin-bottom:20px;line-height:1.5}
+        .tutorial-stats{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+        .stat-item{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);padding:8px 12px;border-radius:20px;font-size:0.85rem}
+        .difficulty{background:rgba(79,195,247,0.1);color:var(--accent-plus);padding:6px 12px;border-radius:999px;font-weight:600;border:1px solid rgba(79,195,247,0.3);font-size:0.8rem}
+        .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+        .tag{background:rgba(0,255,136,0.1);color:var(--accent);padding:6px 12px;border-radius:15px;font-size:0.8rem;border:1px solid rgba(0,255,136,0.3)}
+
+        .content-layout{display:grid;grid-template-columns:1fr 300px;gap:30px}
+        .tutorial-content{background:var(--card);padding:35px;border-radius:12px;border:1px solid var(--border);line-height:1.7}
+        .tutorial-content h1{color:var(--accent);font-size:1.8rem;margin:30px 0 15px 0;border-bottom:2px solid var(--accent);padding-bottom:8px}
+        .tutorial-content h2{color:var(--accent-plus);font-size:1.4rem;margin:25px 0 12px 0}
+        .tutorial-content h3{color:var(--text-primary);font-size:1.2rem;margin:20px 0 10px 0}
+        .tutorial-content p{margin:12px 0;color:var(--text-secondary)}
+        .tutorial-content ul, .tutorial-content ol{margin:12px 0;padding-left:25px}
+        .tutorial-content li{margin:8px 0;color:var(--text-secondary)}
+        .tutorial-content code{background:rgba(255,255,255,0.1);color:var(--accent);padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:0.9em}
+        .tutorial-content pre{background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:15px;overflow-x:auto;margin:15px 0}
+        .tutorial-content pre code{background:none;padding:0;color:var(--text-primary)}
+        .tutorial-content blockquote{border-left:4px solid var(--accent);margin:15px 0;padding:10px 20px;background:rgba(0,255,136,0.05);border-radius:0 8px 8px 0}
+        .tutorial-content img{max-width:100%;height:auto;border-radius:8px;margin:15px 0}
+
+        .sidebar{position:sticky;top:20px}
+        .toc{background:var(--card);border:1px solid var(--border);padding:20px;border-radius:12px;margin-bottom:20px}
+        .toc h3{color:var(--accent);margin:0 0 15px 0;font-size:1.1rem}
+        .toc ul{list-style:none;padding:0;margin:0}
+        .toc li{margin:8px 0}
+        .toc a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;display:block;padding:5px 0;transition:color 0.3s ease}
+        .toc a:hover{color:var(--accent)}
+
+        .related-tutorials{background:var(--card);border:1px solid var(--border);padding:20px;border-radius:12px}
+        .related-tutorials h3{color:var(--accent);margin:0 0 15px 0;font-size:1.1rem}
+        .related-item{margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+        .related-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+        .related-item a{color:var(--text-primary);text-decoration:none;font-weight:500;display:block;margin-bottom:5px}
+        .related-item a:hover{color:var(--accent)}
+        .related-item .meta{font-size:0.8rem;color:var(--text-muted)}
+
+        .back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#000;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600;margin:20px 0;transition:all 0.3s ease}
+        .back-btn:hover{background:#00cc6a;transform:translateY(-2px)}
+
+        footer{margin-top:40px;padding:20px 0;color:var(--text-muted);font-size:0.9rem;text-align:center;border-top:1px solid var(--border)}
+
+        /* Mobile responsive */
+        @media (max-width:768px){
+            .site{padding:10px}
+            header{flex-direction:column;gap:10px;padding:12px 15px}
+            .logo{font-size:1.1rem}
+            .nav-toggle{display:block}
+            nav{display:none;width:100%;flex-direction:column;gap:8px;margin-top:10px;margin-left:0}
+            nav.nav-mobile{display:flex}
+            nav a{font-size:0.85rem;padding:8px 12px;background:rgba(255,255,255,0.05);border-radius:15px;text-align:center;display:block}
+            
+            .tutorial-header{padding:20px}
+            .tutorial-title{font-size:1.6rem}
+            .tutorial-stats{flex-direction:column;align-items:flex-start;gap:10px}
+            
+            .content-layout{grid-template-columns:1fr;gap:20px}
+            .tutorial-content{padding:20px}
+            .sidebar{position:static}
+        }
+    </style>
+</head>
+<body>
+<div class="site">
+    <header>
+        <div class="logo">ITsJustFoss</div>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="desktop.html">Software</a>
+            <a href="apks.html">APKs</a>
+            <a href="tutorials.html" class="active">Tutorials</a>
+        </nav>
+        <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">☰</button>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> → <a href="tutorials.html">Tutorials</a> → <span id="currentTutorial">Loading...</span>
+    </div>
+
+    <div class="tutorial-header" id="tutorialHeader">
+        <div class="tutorial-meta">
+            <span id="tutorialCategory">Loading...</span>
+            <span>•</span>
+            <span id="tutorialDifficulty" class="difficulty">Loading...</span>
+            <span>•</span>
+            <span id="tutorialDate">Loading...</span>
+        </div>
+        <h1 class="tutorial-title" id="tutorialTitle">Loading Tutorial...</h1>
+        <p class="tutorial-description" id="tutorialDescription">Please wait while we load the tutorial content...</p>
+        <div class="tutorial-stats">
+            <div class="stat-item">
+                <span>⏱️</span>
+                <span id="readTime">0 min read</span>
+            </div>
+            <div class="stat-item">
+                <span>👥</span>
+                <span id="viewCount">0 views</span>
+            </div>
+            <div class="stat-item">
+                <span>👤</span>
+                <span id="author">Author</span>
+            </div>
+        </div>
+        <div class="tags" id="tutorialTags">
+            <!-- Tags will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <div class="content-layout">
+        <main class="tutorial-content" id="tutorialContent">
+            <div style="text-align:center;padding:40px;color:var(--text-muted)">
+                <p>Loading tutorial content...</p>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="toc">
+                <h3>📋 Table of Contents</h3>
+                <ul id="tableOfContents">
+                    <li><a href="#loading">Loading...</a></li>
+                </ul>
+            </div>
+
+            <div class="related-tutorials">
+                <h3>📚 Related Tutorials</h3>
+                <div id="relatedTutorials">
+                    <div class="related-item">
+                        <a href="#">Loading related tutorials...</a>
+                        <div class="meta">Please wait</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <a href="tutorials.html" class="back-btn">
+        ← Back to All Tutorials
+    </a>
+
+    <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px">
+            <div>© 2025 ITsJustFoss — Your trusted source for tech tutorials and guides</div>
+            <div style="display:flex;gap:20px">
+                <a href="#" style="color:var(--accent);text-decoration:none">Privacy Policy</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">Terms</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">Contact</a>
+                <a href="#" style="color:var(--accent);text-decoration:none">DMCA</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+// Tutorial database (this would normally come from a backend API)
+const tutorialDatabase = {
+    'android-app-kotlin': {
+        id: 'android-app-kotlin',
+        title: '🤖 Build Your First Android App with Kotlin',
+        category: 'Android Development',
+        difficulty: '🟢 Beginner',
+        difficultyLevel: 'beginner',
+        readTime: '45 min read',
+        viewCount: '12.5K views',
+        author: 'Alex Chen',
+        date: 'Updated 3 days ago',
+        description: 'Complete beginner\'s guide to creating an Android app from scratch using Android Studio and Kotlin. Includes UI design, basic functionality, and publishing tips.',
+        tags: ['Kotlin', 'Android Studio', 'Mobile Development', 'Beginner Friendly'],
+        content: `
+            <h1>Getting Started with Android Development</h1>
+            <p>Welcome to the world of Android development! In this comprehensive tutorial, we'll build your first Android app using Kotlin and Android Studio.</p>
+            
+            <h2>Prerequisites</h2>
+            <ul>
+                <li>Basic programming knowledge (any language)</li>
+                <li>A computer with at least 8GB RAM</li>
+                <li>Stable internet connection for downloads</li>
+            </ul>
+
+            <h2>Step 1: Setting Up Android Studio</h2>
+            <p>First, we need to download and install Android Studio, Google's official IDE for Android development.</p>
+            
+            <h3>Download Android Studio</h3>
+            <ol>
+                <li>Visit the <a href="https://developer.android.com/studio" target="_blank">Android Studio website</a></li>
+                <li>Click "Download Android Studio"</li>
+                <li>Accept the terms and conditions</li>
+                <li>Choose your operating system and download</li>
+            </ol>
+
+            <blockquote>
+                <strong>💡 Tip:</strong> The download is quite large (around 1GB), so make sure you have a stable internet connection.
+            </blockquote>
+
+            <h3>Installation Process</h3>
+            <p>Once downloaded, run the installer and follow these steps:</p>
+
+            <pre><code>// For Windows users, you might see this path:
+C:\\Users\\YourName\\AppData\\Local\\Android\\Sdk
+
+// For Mac users:
+/Users/YourName/Library/Android/sdk</code></pre>
+
+            <h2>Step 2: Creating Your First Project</h2>
+            <p>Now that Android Studio is installed, let's create our first project!</p>
+
+            <h3>Project Setup</h3>
+            <ol>
+                <li>Open Android Studio</li>
+                <li>Click "Start a new Android Studio project"</li>
+                <li>Choose "Empty Activity"</li>
+                <li>Configure your project:</li>
+            </ol>
+
+            <ul>
+                <li><strong>Name:</strong> MyFirstApp</li>
+                <li><strong>Package name:</strong> com.yourname.myfirstapp</li>
+                <li><strong>Language:</strong> Kotlin</li>
+                <li><strong>Minimum SDK:</strong> API 21 (Android 5.0)</li>
+            </ul>
+
+            <h2>Step 3: Understanding the Project Structure</h2>
+            <p>Let's explore the key files and folders in your Android project:</p>
+
+            <h3>Important Files</h3>
+            <ul>
+                <li><code>MainActivity.kt</code> - Your main activity file</li>
+                <li><code>activity_main.xml</code> - Your main layout file</li>
+                <li><code>AndroidManifest.xml</code> - App configuration file</li>
+                <li><code>build.gradle</code> - Build configuration files</li>
+            </ul>
+
+            <h2>Step 4: Building the User Interface</h2>
+            <p>Now let's create a simple user interface for our app.</p>
+
+            <h3>Editing the Layout</h3>
+            <p>Open <code>res/layout/activity_main.xml</code> and replace the content with:</p>
+
+            <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello, Android!"
+        android:textSize="24sp"
+        android:layout_gravity="center" /&gt;
+
+    &lt;Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Click Me!"
+        android:layout_gravity="center"
+        android:layout_marginTop="16dp" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+
+            <h2>Step 5: Adding Kotlin Code</h2>
+            <p>Now let's add some functionality to our button. Open <code>MainActivity.kt</code>:</p>
+
+            <pre><code>class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val button = findViewById&lt;Button&gt;(R.id.button)
+        val textView = findViewById&lt;TextView&gt;(R.id.textView)
+
+        button.setOnClickListener {
+            textView.text = "Button Clicked!"
+        }
+    }
+}</code></pre>
+
+            <h2>Step 6: Running Your App</h2>
+            <p>Time to see your app in action!</p>
+
+            <h3>Using the Emulator</h3>
+            <ol>
+                <li>Click the "Run" button (green triangle) in Android Studio</li>
+                <li>Select "Create New Virtual Device" if you don't have an emulator</li>
+                <li>Choose a device (Pixel 4 is recommended)</li>
+                <li>Select a system image (API 30 or higher)</li>
+                <li>Click "Finish" and wait for the emulator to start</li>
+            </ol>
+
+            <blockquote>
+                <strong>🎉 Congratulations!</strong> You've just created and run your first Android app!
+            </blockquote>
+
+            <h2>Next Steps</h2>
+            <p>Now that you have a basic app running, here are some suggestions for your next learning steps:</p>
+
+            <ul>
+                <li>Learn more about Android UI components</li>
+                <li>Explore data storage options</li>
+                <li>Understand Activity lifecycle</li>
+                <li>Add navigation between screens</li>
+                <li>Integrate with web APIs</li>
+            </ul>
+
+            <h2>Troubleshooting Common Issues</h2>
+            <h3>Build Errors</h3>
+            <p>If you encounter build errors, try these solutions:</p>
+            <ul>
+                <li>Clean and rebuild your project</li>
+                <li>Check your internet connection</li>
+                <li>Update Android Studio to the latest version</li>
+                <li>Sync project with Gradle files</li>
+            </ul>
+
+            <h3>Emulator Issues</h3>
+            <p>If the emulator is slow or not working:</p>
+            <ul>
+                <li>Enable hardware acceleration in BIOS</li>
+                <li>Allocate more RAM to the emulator</li>
+                <li>Use a physical device for testing</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>You've successfully created your first Android app with Kotlin! This is just the beginning of your Android development journey. Keep practicing, building small projects, and exploring the vast Android ecosystem.</p>
+
+            <p>Happy coding! 🎉</p>
+        `,
+        relatedTutorials: [
+            { id: 'react-typescript', title: 'React + TypeScript Development', meta: 'Web Development • 1h 20min' },
+            { id: 'linux-commands', title: 'Linux Terminal Mastery', meta: 'Linux • 35 min' },
+            { id: 'vscode-setup', title: 'VS Code Productivity Setup', meta: 'Tools • 25 min' }
+        ]
+    },
+    'react-typescript': {
+        id: 'react-typescript',
+        title: '⚛️ React + TypeScript: Modern Web App Development',
+        category: 'Web Development',
+        difficulty: '🟡 Intermediate',
+        difficultyLevel: 'intermediate',
+        readTime: '1h 20min read',
+        viewCount: '8.2K views',
+        author: 'Sarah Johnson',
+        date: 'Updated 1 week ago',
+        description: 'Learn to build scalable web applications using React with TypeScript, including state management, API integration, and deployment strategies.',
+        tags: ['React', 'TypeScript', 'API Integration', 'State Management'],
+        content: `
+            <h1>Modern Web Development with React and TypeScript</h1>
+            <p>In this comprehensive guide, we'll build a modern web application using React and TypeScript, covering everything from setup to deployment.</p>
+
+            <h2>Why React + TypeScript?</h2>
+            <p>TypeScript adds static typing to JavaScript, making your React applications more reliable and maintainable.</p>
+
+            <h2>Setting Up the Development Environment</h2>
+            <p>Let's start by creating a new React project with TypeScript support:</p>
+
+            <pre><code>npx create-react-app my-app --template typescript
+cd my-app
+npm start</code></pre>
+
+            <h2>Understanding TypeScript in React</h2>
+            <p>TypeScript provides several benefits for React development:</p>
+            <ul>
+                <li>Type safety for props and state</li>
+                <li>Better IDE support and autocomplete</li>
+                <li>Easier refactoring</li>
+                <li>Compile-time error detection</li>
+            </ul>
+
+            <h2>Building Components with TypeScript</h2>
+            <p>Here's how to create type-safe React components:</p>
+
+            <pre><code>interface UserProps {
+  name: string;
+  email: string;
+  age?: number;
+}
+
+const User: React.FC&lt;UserProps&gt; = ({ name, email, age }) => {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;{email}&lt;/p&gt;
+      {age && &lt;p&gt;Age: {age}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+};</code></pre>
+
+            <h2>State Management</h2>
+            <p>Learn how to manage state effectively in TypeScript React applications using hooks and context.</p>
+
+            <h2>API Integration</h2>
+            <p>We'll cover how to fetch data from APIs with proper TypeScript typing:</p>
+
+            <pre><code>interface ApiResponse {
+  data: User[];
+  status: string;
+}
+
+const fetchUsers = async (): Promise&lt;ApiResponse&gt; => {
+  const response = await fetch('/api/users');
+  return response.json();
+};</code></pre>
+
+            <h2>Testing Your Application</h2>
+            <p>Learn how to write comprehensive tests for your TypeScript React components.</p>
+
+            <h2>Deployment</h2>
+            <p>Finally, we'll deploy your application to production using modern deployment platforms.</p>
+        `,
+        relatedTutorials: [
+            { id: 'android-app-kotlin', title: 'Build Android App with Kotlin', meta: 'Android • 45 min' },
+            { id: 'linux-commands', title: 'Linux Terminal Mastery', meta: 'Linux • 35 min' }
+        ]
+    }
+};
+
+// Get tutorial ID from URL parameters
+function getTutorialId() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('id') || 'android-app-kotlin'; // Default tutorial
+}
+
+// Load tutorial content
+function loadTutorial() {
+    const tutorialId = getTutorialId();
+    const tutorial = tutorialDatabase[tutorialId];
+    
+    if (!tutorial) {
+        // Redirect to tutorials page if tutorial not found
+        window.location.href = 'tutorials.html';
+        return;
+    }
+
+    // Update page title
+    document.getElementById('pageTitle').textContent = tutorial.title + ' - ITsJustFoss';
+    document.title = tutorial.title + ' - ITsJustFoss';
+
+    // Update breadcrumb
+    document.getElementById('currentTutorial').textContent = tutorial.title;
+
+    // Update header information
+    document.getElementById('tutorialCategory').textContent = tutorial.category;
+    document.getElementById('tutorialDifficulty').textContent = tutorial.difficulty;
+    document.getElementById('tutorialDifficulty').className = `difficulty ${tutorial.difficultyLevel}`;
+    document.getElementById('tutorialDate').textContent = tutorial.date;
+    document.getElementById('tutorialTitle').textContent = tutorial.title;
+    document.getElementById('tutorialDescription').textContent = tutorial.description;
+    document.getElementById('readTime').textContent = tutorial.readTime;
+    document.getElementById('viewCount').textContent = tutorial.viewCount;
+    document.getElementById('author').textContent = tutorial.author;
+
+    // Update tags
+    const tagsContainer = document.getElementById('tutorialTags');
+    tagsContainer.innerHTML = '';
+    tutorial.tags.forEach(tag => {
+        const tagElement = document.createElement('span');
+        tagElement.className = 'tag';
+        tagElement.textContent = tag;
+        tagsContainer.appendChild(tagElement);
+    });
+
+    // Update content
+    document.getElementById('tutorialContent').innerHTML = tutorial.content;
+
+    // Generate table of contents
+    generateTableOfContents();
+
+    // Update related tutorials
+    updateRelatedTutorials(tutorial.relatedTutorials);
+
+    // Increment view count (in a real app, this would be sent to the backend)
+    console.log(`Tutorial ${tutorialId} viewed`);
+}
+
+// Generate table of contents from headings
+function generateTableOfContents() {
+    const content = document.getElementById('tutorialContent');
+    const headings = content.querySelectorAll('h1, h2, h3');
+    const tocList = document.getElementById('tableOfContents');
+    
+    tocList.innerHTML = '';
+    
+    headings.forEach((heading, index) => {
+        // Add ID to heading if it doesn't have one
+        if (!heading.id) {
+            heading.id = `heading-${index}`;
+        }
+        
+        const li = document.createElement('li');
+        li.style.marginLeft = `${(parseInt(heading.tagName.charAt(1)) - 1) * 15}px`;
+        
+        const a = document.createElement('a');
+        a.href = `#${heading.id}`;
+        a.textContent = heading.textContent;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            heading.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        li.appendChild(a);
+        tocList.appendChild(li);
+    });
+}
+
+// Update related tutorials
+function updateRelatedTutorials(relatedTutorials) {
+    const container = document.getElementById('relatedTutorials');
+    container.innerHTML = '';
+    
+    relatedTutorials.forEach(tutorial => {
+        const item = document.createElement('div');
+        item.className = 'related-item';
+        item.innerHTML = `
+            <a href="tutorial.html?id=${tutorial.id}">${tutorial.title}</a>
+            <div class="meta">${tutorial.meta}</div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+// Mobile navigation toggle
+function toggleMobileNav() {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.nav-toggle');
+    
+    if (nav.classList.contains('nav-mobile')) {
+        nav.classList.remove('nav-mobile');
+        toggle.innerHTML = '☰';
+    } else {
+        nav.classList.add('nav-mobile');
+        toggle.innerHTML = '✕';
+    }
+}
+
+// Close mobile nav when clicking outside
+document.addEventListener('click', function(e) {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.nav-toggle');
+    
+    if (window.innerWidth <= 768 && nav.classList.contains('nav-mobile') && 
+        !nav.contains(e.target) && !toggle.contains(e.target)) {
+        nav.classList.remove('nav-mobile');
+        toggle.innerHTML = '☰';
+    }
+});
+
+// Load tutorial when page loads
+document.addEventListener('DOMContentLoaded', loadTutorial);
+</script>
+</body>
+</html>

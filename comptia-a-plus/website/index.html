@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA A+ Certification Tutorial</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-desktop"></i>
+                    <h1>CompTIA A+ Tutorial</h1>
+                </div>
+                <div class="nav-actions">
+                    <button class="search-toggle" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="video-mode-toggle" id="videoModeToggle">
+                        <i class="fas fa-video"></i>
+                        Video Mode
+                    </button>
+                </div>
+            </nav>
+            <div class="search-bar" id="searchBar">
+                <input type="text" placeholder="Search chapters and topics..." id="searchInput">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Master CompTIA A+ Certification</h2>
+                    <p class="hero-description">
+                        Comprehensive tutorial content covering all essential topics for CompTIA A+ certification success. 
+                        Perfect for self-study and video creation reference.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <i class="fas fa-book"></i>
+                            <span class="stat-number">17+</span>
+                            <span class="stat-label">Chapters</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span class="stat-number">~30</span>
+                            <span class="stat-label">Hours Content</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-certificate"></i>
+                            <span class="stat-number">220-1101</span>
+                            <span class="stat-label">Core 1</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Chapter 17 Hero -->
+            <section class="featured-chapter">
+                <div class="featured-chapter-content">
+                    <div class="featured-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Latest Chapter</span>
+                    </div>
+                    <div class="featured-header">
+                        <div class="featured-number">17</div>
+                        <div class="featured-info">
+                            <h3>Supporting Other Operating Systems</h3>
+                            <p>Master Linux command-line operations and macOS administration for comprehensive cross-platform IT support</p>
+                        </div>
+                    </div>
+                    <div class="featured-topics">
+                        <span class="featured-topic-tag">
+                            <i class="fab fa-linux"></i>
+                            Linux Administration
+                        </span>
+                        <span class="featured-topic-tag">
+                            <i class="fab fa-apple"></i>
+                            macOS Features
+                        </span>
+                        <span class="featured-topic-tag">
+                            <i class="fas fa-terminal"></i>
+                            Command Line
+                        </span>
+                        <span class="featured-topic-tag">
+                            <i class="fas fa-network-wired"></i>
+                            Cross-Platform Support
+                        </span>
+                    </div>
+                    <div class="featured-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-terminal"></i>
+                            <div>
+                                <h4>Linux Mastery</h4>
+                                <p>Navigate file systems, manage packages, and control processes with confidence</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <h4>macOS Expertise</h4>
+                                <p>Understand Apple's ecosystem, security features, and system administration</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-users-cog"></i>
+                            <div>
+                                <h4>Multi-OS Support</h4>
+                                <p>Provide professional IT support across Windows, Linux, and macOS environments</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-actions">
+                        <a href="chapter/017/index.html" class="featured-btn primary">
+                            <span>Start Chapter 17</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <button class="featured-btn secondary" onclick="startChapterPresentation('017')">
+                            <i class="fas fa-presentation-screen"></i>
+                            <span>Presentation Mode</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapters">
+                <div class="section-header">
+                    <h3>Course Chapters</h3>
+                    <p>Navigate through comprehensive A+ certification content</p>
+                </div>
+                
+                <div class="chapter-grid">
+                    <div class="chapter-card" data-chapter="1">
+                        <div class="chapter-header">
+                            <div class="chapter-number">01</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-check-circle completed"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Fundamentals of IT Support</h4>
+                            <p>Understanding the IT Support Professional's Mission, Problem-Solving Framework, and Essential Competencies</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">IT Support Role</span>
+                                <span class="topic-tag">Troubleshooting</span>
+                                <span class="topic-tag">Best Practices</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/001/index.html" class="chapter-link">
+                                <span>Start Chapter</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="1">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="2">
+                        <div class="chapter-header">
+                            <div class="chapter-number">02</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-check-circle completed"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Hardware Installation & Connectors</h4>
+                            <p>Desktop Architecture, External Device Connectivity, Motherboard Integration, and Connection Standards</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">Hardware</span>
+                                <span class="topic-tag">Connectors</span>
+                                <span class="topic-tag">Motherboards</span>
+                                <span class="topic-tag">PCIe</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/002/index.html" class="chapter-link">
+                                <span>Start Chapter</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="2">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="3">
+                        <div class="chapter-header">
+                            <div class="chapter-number">03</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-check-circle completed"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>System Components & Peripherals</h4>
+                            <p>Comprehensive overview of system components and peripheral device integration</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">Components</span>
+                                <span class="topic-tag">Peripherals</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/003/index.html" class="chapter-link">
+                                <span>Start Chapter</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="3">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="4">
+                        <div class="chapter-header">
+                            <div class="chapter-number">04</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-check-circle completed"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>System Configuration & Hardware Troubleshooting</h4>
+                            <p>BIOS/UEFI Setup, Power Issues, System Diagnostics, and Hardware Problem Resolution</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">BIOS/UEFI</span>
+                                <span class="topic-tag">Power Issues</span>
+                                <span class="topic-tag">POST</span>
+                                <span class="topic-tag">Display Issues</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/004/index.html" class="chapter-link">
+                                <span>Start Chapter</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="4">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="5">
+                        <div class="chapter-header">
+                            <div class="chapter-number">05</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Memory Technologies</h4>
+                            <p>RAM types, memory modules, compatibility, and performance optimization techniques</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">RAM Types</span>
+                                <span class="topic-tag">Memory Modules</span>
+                                <span class="topic-tag">Compatibility</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/005/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="5">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="6">
+                        <div class="chapter-header">
+                            <div class="chapter-number">06</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Storage Technologies</h4>
+                            <p>Hard drives, SSDs, storage interfaces, and data recovery fundamentals</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">HDD vs SSD</span>
+                                <span class="topic-tag">SATA</span>
+                                <span class="topic-tag">NVMe</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/006/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="6">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="7">
+                        <div class="chapter-header">
+                            <div class="chapter-number">07</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Power Systems & Cooling</h4>
+                            <p>Power supply units, power requirements, cooling solutions, and thermal management</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">PSU Types</span>
+                                <span class="topic-tag">Wattage</span>
+                                <span class="topic-tag">Cooling</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/007/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="7">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="8">
+                        <div class="chapter-header">
+                            <div class="chapter-number">08</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Networking Fundamentals</h4>
+                            <p>Network protocols, cables, wireless technologies, and basic network troubleshooting</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">TCP/IP</span>
+                                <span class="topic-tag">Ethernet</span>
+                                <span class="topic-tag">Wi-Fi</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/008/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="8">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="9">
+                        <div class="chapter-header">
+                            <div class="chapter-number">09</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Mobile Device Technologies</h4>
+                            <p>Smartphones, tablets, mobile operating systems, and mobile device management</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">iOS</span>
+                                <span class="topic-tag">Android</span>
+                                <span class="topic-tag">MDM</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/009/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="9">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="10">
+                        <div class="chapter-header">
+                            <div class="chapter-number">10</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Operating System Fundamentals</h4>
+                            <p>Windows, macOS, and Linux operating systems, installation, and configuration</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">Windows</span>
+                                <span class="topic-tag">macOS</span>
+                                <span class="topic-tag">Linux</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/010/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="10">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="11">
+                        <div class="chapter-header">
+                            <div class="chapter-number">11</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Security Fundamentals</h4>
+                            <p>Physical security, data protection, malware prevention, and incident response</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">Physical Security</span>
+                                <span class="topic-tag">Malware</span>
+                                <span class="topic-tag">Encryption</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/011/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="11">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="12">
+                        <div class="chapter-header">
+                            <div class="chapter-number">12</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Troubleshooting Methodologies</h4>
+                            <p>Systematic problem solving, diagnostic procedures, and troubleshooting best practices</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">6-Step Process</span>
+                                <span class="topic-tag">Diagnostics</span>
+                                <span class="topic-tag">Documentation</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/012/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="12">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-card" data-chapter="13">
+                        <div class="chapter-header">
+                            <div class="chapter-number">13</div>
+                            <div class="chapter-status">
+                                <i class="fas fa-clock pending"></i>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <h4>Operational Procedures</h4>
+                            <p>Safety protocols, documentation, professional communication, and best practices</p>
+                            <div class="chapter-topics">
+                                <span class="topic-tag">Safety</span>
+                                <span class="topic-tag">Documentation</span>
+                                <span class="topic-tag">Professionalism</span>
+                            </div>
+                        </div>
+                        <div class="chapter-footer">
+                            <a href="chapter/013/index.html" class="chapter-link">
+                                <span>Preview</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="video-prompt-btn" data-chapter="13">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="section-header">
+                    <h3>Tutorial Features</h3>
+                    <p>Designed for effective learning and video content creation</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4>Comprehensive Content</h4>
+                        <p>Detailed explanations covering all essential A+ certification topics with clear examples and practical scenarios.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4>Video-Ready Format</h4>
+                        <p>Content structured and formatted specifically for video creation with clear section breaks and talking points.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>Quick Navigation</h4>
+                        <p>Easy-to-use search functionality and chapter navigation to quickly find specific topics and concepts.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Responsive Design</h4>
+                        <p>Accessible on all devices - desktop, tablet, and mobile for studying anywhere, anytime.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-desktop"></i>
+                    <span>CompTIA A+ Tutorial</span>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 CompTIA A+ Certification Tutorial. Created for educational purposes.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Prompt Modal -->
+    <div class="modal" id="videoPromptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Video Content Prompts</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

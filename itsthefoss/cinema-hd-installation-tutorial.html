@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Install Cinema HD APK - Complete Guide | ITsJustFoss</title>
+    <meta name="description" content="Complete step-by-step guide to install Cinema HD APK on Firestick, Android, Windows, and Linux. Latest version with premium features and troubleshooting tips.">
+    <style>
+        :root {
+            --primary: #8c75e0;
+            --card: rgba(140, 117, 224, 0.9);
+            --bg: #262626;
+            --text: #ffffff;
+            --text-light: #cccccc;
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #00ff88;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .site {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(140, 117, 224, 0.1);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .tutorial-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(140, 117, 224, 0.2), rgba(140, 117, 224, 0.05));
+            border-radius: 12px;
+        }
+
+        .tutorial-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .tutorial-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .difficulty {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .platform-tags {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .platform-tag {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 1px solid var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .tutorial-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .section {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .section h3 {
+            color: var(--text);
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        .requirements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .requirement-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            counter-increment: step-counter;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .step::before {
+            content: counter(step-counter);
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+            top: 1.5rem;
+        }
+
+        .step h4 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .warning {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning::before {
+            content: "⚠️ ";
+            font-weight: bold;
+        }
+
+        .info {
+            background: rgba(23, 162, 184, 0.1);
+            border: 1px solid #17a2b8;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info::before {
+            content: "ℹ️ ";
+            font-weight: bold;
+        }
+
+        .success {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid #28a745;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .success::before {
+            content: "✅ ";
+            font-weight: bold;
+        }
+
+        .download-button {
+            background: linear-gradient(135deg, var(--primary), #7c65d6);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 1rem 0;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(140, 117, 224, 0.3);
+        }
+
+        .platform-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .troubleshooting {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid #dc3545;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .tutorial-header h1 {
+                font-size: 2rem;
+            }
+
+            .tutorial-meta {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .platform-tabs {
+                justify-content: center;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="site">
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ITsJustFoss</div>
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="desktop.html">Software</a>
+                    <a href="apks.html">APKs</a>
+                    <a href="tutorials.html" class="active">Tutorials</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="tutorial-header">
+                <h1>How to Install Cinema HD APK</h1>
+                <p>Complete step-by-step installation guide for all platforms</p>
+                
+                <div class="tutorial-meta">
+                    <div class="meta-item">
+                        <span>⏱️ Duration:</span>
+                        <span>10-15 minutes</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>📅 Updated:</span>
+                        <span>November 2025</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="difficulty">Beginner Friendly</span>
+                    </div>
+                </div>
+
+                <div class="platform-tags">
+                    <span class="platform-tag">🔥 Amazon Firestick</span>
+                    <span class="platform-tag">📱 Android TV</span>
+                    <span class="platform-tag">🪟 Windows PC</span>
+                    <span class="platform-tag">🐧 Linux</span>
+                </div>
+            </div>
+
+            <div class="tutorial-content">
+                <div class="section">
+                    <h2>About Cinema HD</h2>
+                    <p>Cinema HD is one of the most popular streaming applications available today, used by millions of cord-cutters worldwide. It provides access to a vast library of movies and TV shows with high-quality streaming options.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <h4>📺 Huge Library</h4>
+                            <p>Thousands of movies and TV shows</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🎬 HD Quality</h4>
+                            <p>Stream in 1080p and 4K resolution</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📱 Multi-Platform</h4>
+                            <p>Works on Firestick, Android, PC</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🔄 Regular Updates</h4>
+                            <p>Constantly updated content</p>
+                        </div>
+                    </div>
+
+                    <div class="warning">
+                        <strong>Important:</strong> Always use a VPN when streaming to protect your privacy and security. We recommend using a reputable VPN service before installing or using Cinema HD.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>System Requirements</h2>
+                    <div class="requirements">
+                        <div class="requirement-item">
+                            <h4>🔥 Amazon Firestick/Fire TV</h4>
+                            <ul>
+                                <li>Fire OS 5.0 or later</li>
+                                <li>At least 1GB free storage</li>
+                                <li>Stable internet connection</li>
+                            </ul>
+                        </div>
+                        <div class="requirement-item">
+                            <h4>📱 Android TV/Google TV</h4>
+                            <ul>
+                                <li>Android 5.0 or later</li>
+                                <li>1GB RAM minimum</li>
+                                <li>Unknown sources enabled</li>
+                            </ul>
+                        </div>
+                        <div class="requirement-item">
+                            <h4>🪟 Windows PC</h4>
+                            <ul>
+                                <li>Windows 10 or later</li>
+                                <li>4GB RAM minimum</li>
+                                <li>Android emulator (BlueStacks)</li>
+                            </ul>
+                        </div>
+                        <div class="requirement-item">
+                            <h4>🐧 Linux</h4>
+                            <ul>
+                                <li>Ubuntu 18.04+ or similar</li>
+                                <li>Android emulator support</li>
+                                <li>4GB RAM minimum</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Installation Instructions</h2>
+                    <div class="platform-tabs">
+                        <button class="tab-button active" onclick="showTab('firestick')">🔥 Firestick/Fire TV</button>
+                        <button class="tab-button" onclick="showTab('android')">📱 Android TV</button>
+                        <button class="tab-button" onclick="showTab('windows')">🪟 Windows PC</button>
+                        <button class="tab-button" onclick="showTab('linux')">🐧 Linux</button>
+                    </div>
+
+                    <!-- Firestick Installation -->
+                    <div id="firestick" class="tab-content active">
+                        <h3>Installing Cinema HD on Amazon Firestick/Fire TV</h3>
+                        
+                        <div class="step-list">
+                            <div class="step">
+                                <h4>Install Downloader App</h4>
+                                <p>First, you need to install the Downloader app from the Amazon App Store. Go to the search icon and type "Downloader", then install the official app by AFTVnews.com.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Enable Unknown Sources</h4>
+                                <p>Go to Settings > My Fire TV > Developer Options > Apps from Unknown Sources and turn it ON. This allows installation of third-party apps.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Launch Downloader</h4>
+                                <p>Open the Downloader app and click in the URL field. Use your remote to enter the TROYPOINT Toolbox code:</p>
+                                <div class="code-block">250931</div>
+                                <p>Click "Go" to proceed.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Access TROYPOINT Toolbox</h4>
+                                <p>You'll see the TROYPOINT Toolbox homepage. Scroll down to find "APKTime" and click Download. This is a trusted third-party app store.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install APKTime</h4>
+                                <p>Click "Install" when prompted, then click "Done" once installation is complete. Click "Delete" to remove the installation file and free up space.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Enable APKTime Permissions</h4>
+                                <p>Go to Settings > My Fire TV > Developer Options > Install unknown apps > APKTime and turn it ON. This enables APKTime to install apps.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Launch APKTime</h4>
+                                <p>Open APKTime from your apps list. Click the search icon in the top right corner.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Search for Cinema HD</h4>
+                                <p>Type "cinema" in the search field and press next. Scroll down to locate "Cinema HD [Official]" and click Download.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install Cinema HD</h4>
+                                <p>Click "Install" when prompted, then click "Done" once installation completes.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Launch Cinema HD</h4>
+                                <p>Find Cinema HD in your Applications list and launch it. Accept the disclaimer and click OK on the changelog to start using the app.</p>
+                            </div>
+                        </div>
+
+                        <div class="success">
+                            <strong>Success!</strong> Cinema HD is now installed on your Firestick/Fire TV device and ready to use.
+                        </div>
+                    </div>
+
+                    <!-- Android TV Installation -->
+                    <div id="android" class="tab-content">
+                        <h3>Installing Cinema HD on Android TV/Google TV</h3>
+                        
+                        <div class="step-list">
+                            <div class="step">
+                                <h4>Enable Unknown Sources</h4>
+                                <p>Go to Settings > Device Preferences > Security & Restrictions > Unknown Sources and enable it for the browser you'll use to download the APK.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Download Cinema HD APK</h4>
+                                <p>Using your Android TV browser, visit the official Cinema HD website or use a trusted APK source. Download the latest Cinema HD APK file.</p>
+                                <div class="info">Alternative: You can also use the same Downloader method as described in the Firestick section.</div>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install the APK</h4>
+                                <p>Navigate to your Downloads folder and click on the Cinema HD APK file. Select "Install" when prompted.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Launch Cinema HD</h4>
+                                <p>Once installed, find Cinema HD in your app drawer and launch it. Accept the disclaimer to start using the app.</p>
+                            </div>
+                        </div>
+
+                        <div class="success">
+                            <strong>Success!</strong> Cinema HD is now installed on your Android TV device.
+                        </div>
+                    </div>
+
+                    <!-- Windows PC Installation -->
+                    <div id="windows" class="tab-content">
+                        <h3>Installing Cinema HD on Windows PC</h3>
+                        
+                        <div class="info">
+                            Since Cinema HD is an Android app, we'll use BlueStacks Android emulator to run it on Windows.
+                        </div>
+
+                        <div class="step-list">
+                            <div class="step">
+                                <h4>Download BlueStacks</h4>
+                                <p>Visit <strong>bluestacks.com</strong> and download the latest version of BlueStacks Android emulator for Windows.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install BlueStacks</h4>
+                                <p>Run the BlueStacks installer and follow the setup wizard. Choose "Install now" and agree to the terms when prompted.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Complete BlueStacks Setup</h4>
+                                <p>Launch BlueStacks and complete the initial setup process. You may need to sign in with a Google account.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Download Cinema HD APK</h4>
+                                <p>Using your web browser, download the Cinema HD APK file from the official website or a trusted source.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install Cinema HD in BlueStacks</h4>
+                                <p>Open the downloaded APK file - it should automatically launch in BlueStacks. Click "Install" when prompted.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Launch Cinema HD</h4>
+                                <p>Once installation is complete, you'll see the Cinema HD icon in BlueStacks. Click it to launch the app.</p>
+                            </div>
+                        </div>
+
+                        <div class="success">
+                            <strong>Success!</strong> Cinema HD is now running on your Windows PC through BlueStacks.
+                        </div>
+                    </div>
+
+                    <!-- Linux Installation -->
+                    <div id="linux" class="tab-content">
+                        <h3>Installing Cinema HD on Linux</h3>
+                        
+                        <div class="info">
+                            For Linux, we'll use Anbox (Android in a Box) or install BlueStacks through Wine.
+                        </div>
+
+                        <div class="step-list">
+                            <div class="step">
+                                <h4>Install Anbox (Recommended)</h4>
+                                <p>Install Anbox using your distribution's package manager:</p>
+                                <div class="code-block">
+# Ubuntu/Debian
+sudo apt update
+sudo apt install anbox
+
+# Arch Linux
+sudo pacman -S anbox
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <h4>Enable Anbox Services</h4>
+                                <p>Start the Anbox services:</p>
+                                <div class="code-block">
+sudo systemctl enable --now anbox-container-manager
+sudo systemctl enable --now anbox-session-manager
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install ADB Tools</h4>
+                                <p>Install Android Debug Bridge tools:</p>
+                                <div class="code-block">sudo apt install android-tools-adb</div>
+                            </div>
+
+                            <div class="step">
+                                <h4>Download Cinema HD APK</h4>
+                                <p>Download the Cinema HD APK file to your Linux system using wget or your browser.</p>
+                            </div>
+
+                            <div class="step">
+                                <h4>Install APK via ADB</h4>
+                                <p>Use ADB to install the APK in Anbox:</p>
+                                <div class="code-block">adb install cinema-hd.apk</div>
+                            </div>
+
+                            <div class="step">
+                                <h4>Launch Cinema HD</h4>
+                                <p>Start Anbox and look for Cinema HD in the app drawer. Click to launch.</p>
+                            </div>
+                        </div>
+
+                        <div class="warning">
+                            <strong>Alternative:</strong> If Anbox doesn't work well on your system, you can also try installing BlueStacks through Wine or use other Android emulators like Genymotion.
+                        </div>
+
+                        <div class="success">
+                            <strong>Success!</strong> Cinema HD is now running on your Linux system.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Post-Installation Setup</h2>
+                    
+                    <h3>🔧 Optimizing Cinema HD</h3>
+                    <div class="step-list">
+                        <div class="step">
+                            <h4>Configure External Video Player</h4>
+                            <p>For better streaming experience, install MX Player and set it as the default player in Cinema HD settings.</p>
+                        </div>
+
+                        <div class="step">
+                            <h4>Setup Premium Debrid Service</h4>
+                            <p>Consider integrating Real-Debrid or Premiumize for higher quality streams and better reliability.</p>
+                        </div>
+
+                        <div class="step">
+                            <h4>Connect Trakt Account</h4>
+                            <p>Link your Trakt.tv account to sync your watchlist and viewing progress across devices.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section troubleshooting">
+                    <h2>🛠️ Troubleshooting</h2>
+                    
+                    <h3>Common Issues and Solutions</h3>
+                    
+                    <div class="step">
+                        <h4>App Won't Install</h4>
+                        <p><strong>Solution:</strong> Ensure "Unknown Sources" is enabled. Clear cache of the installer app and try again.</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>No Streams Available</h4>
+                        <p><strong>Solution:</strong> Check your internet connection. Try connecting to a VPN server in a different location.</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>App Crashes on Startup</h4>
+                        <p><strong>Solution:</strong> Clear app data and cache. If problem persists, uninstall and reinstall the app.</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Buffering Issues</h4>
+                        <p><strong>Solution:</strong> Use an external video player like MX Player. Consider upgrading to a premium debrid service.</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>⚖️ Important Legal Notice</h2>
+                    <div class="warning">
+                        <strong>Disclaimer:</strong> This tutorial is for educational purposes only. Users are responsible for complying with their local laws and regulations. We recommend only accessing content that you have the legal right to view. Always use a VPN to protect your privacy and security when streaming.
+                    </div>
+                    
+                    <div class="info">
+                        <strong>Safety First:</strong> Only download Cinema HD from official sources or trusted APK repositories. Scan all APK files with antivirus software before installation. Be wary of fake Cinema HD apps that may contain malware.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎯 Final Thoughts</h2>
+                    <p>Cinema HD remains one of the most popular streaming applications available today. When installed correctly and used with proper privacy protection, it can provide access to a wide variety of content.</p>
+                    
+                    <p>Remember to:</p>
+                    <ul>
+                        <li>Always use a reputable VPN service</li>
+                        <li>Only download from trusted sources</li>
+                        <li>Keep your apps updated</li>
+                        <li>Respect copyright laws in your jurisdiction</li>
+                    </ul>
+
+                    <div class="success">
+                        <strong>Enjoy!</strong> You're now ready to start using Cinema HD on your preferred platform.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ITsJustFoss. All rights reserved. | Educational content for informational purposes only.</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+function showTab(platform) {
+    // Hide all tab contents
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabContents.forEach(tab => tab.classList.remove('active'));
+    
+    // Remove active class from all buttons
+    const tabButtons = document.querySelectorAll('.tab-button');
+    tabButtons.forEach(button => button.classList.remove('active'));
+    
+    // Show selected tab and mark button as active
+    document.getElementById(platform).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+</body>
+</html>

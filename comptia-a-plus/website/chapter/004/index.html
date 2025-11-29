@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: System Configuration & Hardware Troubleshooting - CompTIA A+ Tutorial</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/presentation.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-desktop"></i>
+                    <h1>CompTIA A+ Tutorial</h1>
+                </div>
+                <div class="nav-actions">
+                    <button class="search-toggle" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="video-mode-toggle" id="videoModeToggle">
+                        <i class="fas fa-video"></i>
+                        Video Mode
+                    </button>
+                    <button class="video-mode-toggle" onclick="startChapterPresentation('004')" style="background: rgba(255, 215, 0, 0.2); border-color: rgba(255, 215, 0, 0.3);">
+                        <i class="fas fa-presentation-screen"></i>
+                        Presentation
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="chapter-nav">
+                <a href="../003/index.html">← Previous: Chapter 3</a> | 
+                <a href="../../index.html">Back to Home</a> | 
+                <span>Chapter 4: System Configuration & Hardware Troubleshooting</span> | 
+                <a href="../005/index.html">Next: Chapter 5 →</a>
+            </div>
+
+            <div class="chapter-page">
+                <h1 class="chapter-title">Chapter 4: System Configuration & Hardware Troubleshooting</h1>
+                <p class="chapter-subtitle">BIOS/UEFI Setup, Power Issues, and System Diagnostics</p>
+
+                <div class="video-prompts">
+                    <h4><i class="fas fa-video"></i> Video Content Prompts</h4>
+                    <ul>
+                        <li>Demonstrate BIOS/UEFI setup and configuration options</li>
+                        <li>Show boot device priority and boot troubleshooting</li>
+                        <li>Explain power supply testing and power issue diagnosis</li>
+                        <li>Cover POST errors, beep codes, and hardware diagnostics</li>
+                        <li>Troubleshoot display issues, overheating, and system performance</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <!-- Section 4.1: BIOS and UEFI -->
+                    <section class="content-block">
+                        <h2 class="section-title">
+                            <i class="fas fa-cogs"></i>
+                            4.1 BIOS and UEFI
+                        </h2>
+
+                        <div class="subsection">
+                            <h3>4.1.1 BIOS and UEFI</h3>
+                            <p>Firmware is special program code stored in flash memory, closely tied to the basic functions of specific hardware. Computer firmware helps initialize components on the motherboard so they can load the main operating system.</p>
+                            
+                            <p>For many years, computers used <strong>basic input/output system (BIOS)</strong> firmware. Most motherboards now use <strong>unified extensible firmware interface (UEFI)</strong> instead. UEFI supports 64-bit CPU operation, has a graphical user interface (GUI) with mouse support, offers networking at boot, and provides better boot security. A computer with UEFI can also boot in legacy BIOS mode.</p>
+                            
+                            <p>You can configure system settings through the firmware setup program, accessed by pressing a key during the boot process, usually when the computer vendor's logo appears. Common keys include <kbd>Esc</kbd>, <kbd>Del</kbd>, <kbd>F1</kbd>, <kbd>F2</kbd>, <kbd>F10</kbd>, or <kbd>F12</kbd>.</p>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> Modern computers can boot quickly. If you miss the key prompt, you can Shift-click the Restart button from the Windows logon screen to access UEFI boot options.
+                            </div>
+
+                            <p>In a legacy BIOS setup program, you navigate using the keyboard arrow keys. Pressing Esc generally returns to the previous screen. When closing setup, you can choose to exit and discard changes or exit and save changes. UEFI setup programs use a graphical interface and have mouse support, though some advanced menus may still require keyboard navigation.</p>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.1.2 Boot and Device Options</h3>
+                            <p>One key system setup parameter is the <strong>boot option sequence</strong> or <strong>boot device priority</strong>, which determines the order in which the system firmware searches devices for a boot manager.</p>
+                            
+                            <p>Typical choices include:</p>
+                            <ul>
+                                <li><strong>Fixed disk (Hard Disk Drive or Solid State Drive):</strong> For drives connected via SATA, it's recommended to connect the boot disk to the lowest-numbered port. In modern systems, SSDs using NVMe via the M.2 or PCIe interface are often used as boot drives, offering faster speeds than SATA SSDs.</li>
+                                <li><strong>Optical drive (CD/DVD/Blu-ray):</strong> If performing a repair or installation from optical media, you may need to set the optical drive as the highest priority.</li>
+                                <li><strong>Universal Serial Bus:</strong> Most modern systems can boot from a USB drive formatted as a boot device. USB booting is commonly used for operating system installations and recovery utilities.</li>
+                                <li><strong>Network/PXE (Preboot Execution Environment):</strong> Boots via the network adapter by retrieving boot instructions from a configured server.</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.1.3 USB Permissions</h3>
+                            <p>System firmware allows you to enable or disable controllers and adapters, including USB ports. Since USB connections can pose security risks, the firmware setup program may let you control USB permission by enabling or disabling individual or all USB ports.</p>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.1.4 Fan Considerations</h3>
+                            <p>Proper maintenance and configuration of cooling fans are crucial for optimal system performance and longevity. Regularly clean fans to prevent dust accumulation, which can obstruct airflow and lead to overheating, potentially damaging components.</p>
+                            
+                            <p>Most cooling fans can be controlled through system settings, typically found under menus like Cooling, Power, or Advanced. Options usually include:</p>
+                            <ul>
+                                <li><strong>Balanced:</strong> A standard setting for general use</li>
+                                <li><strong>Cool:</strong> Runs fans at higher speeds for maximum cooling</li>
+                                <li><strong>Quiet:</strong> Reduces fan speed, allowing for higher temperatures</li>
+                                <li><strong>Fanless:</strong> Disables fans, relying on passive cooling</li>
+                                <li><strong>Custom:</strong> Allows for personalized fan speed settings</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <h4>Temperature Monitoring</h4>
+                                <p>There are two ways to monitor a computer's temperature:</p>
+                                <ul>
+                                    <li><strong>Manual Monitoring:</strong> Restart your computer and enter the BIOS/UEFI settings during boot to view real-time readings, including CPU temperature.</li>
+                                    <li><strong>Third-Party Applications:</strong> These applications monitor computer temperatures through sensors that collect data and trigger alerts when temperatures exceed safe limits.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.1.5 Boot Passwords and Secure Boot</h3>
+                            <p>A boot password requires user authentication before the operating system loads. Different systems support various authentication methods, with typically two main passwords available:</p>
+                            <ul>
+                                <li><strong>Supervisor/Administrator/Setup/BIOS Password:</strong> Restricts access to the system's BIOS/UEFI setup program</li>
+                                <li><strong>User/System Password:</strong> Locks the entire system until authentication is provided</li>
+                            </ul>
+
+                            <p><strong>Secure boot</strong> is a UEFI feature that protects against malware by ensuring only trusted, digitally signed bootloaders are used. The system firmware checks the operating system's bootloader against pre-loaded cryptographic keys to verify its integrity.</p>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> Keys from vendors like Microsoft (Windows and Windows Server) and Linux distributions (Fedora, openSUSE, and Ubuntu) are pre-loaded. You can add or remove keys for other bootloaders through the system setup software.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.1.7 Trusted Platform Modules</h3>
+                            <p>Encryption protects secure data by scrambling it in such a way that it can only be decrypted using the correct decryption key. UEFI-based systems provide secure storage for these keys, often using hardware-based solutions like the Trusted Platform Module (TPM).</p>
+                            
+                            <p>A <strong>trusted platform module (TPM)</strong> is hardware that securely stores digital certificates, cryptographic keys, and hashed passwords. Each TPM chip has a unique, unchangeable endorsement key, establishing a root of trust. During boot, the TPM compares hashes of key system data to ensure they haven't been tampered with.</p>
+
+                            <p>The TPM provides superior security by storing cryptographic keys in tamper-resistant hardware, isolating them from the OS and applications. The TPM's secure storage area can be used by disk encryption programs like Windows BitLocker to store their keys.</p>
+
+                            <div class="highlight-box">
+                                <h4>Hardware Security Module</h4>
+                                <p>A removable USB thumb drive can be used to store cryptographic keys. This is useful if the computer does not support TPM, as a recovery mechanism if the TPM is damaged, or if a disk needs to be moved to another computer. A secure USB key used to store cryptographic material is referred to as a <strong>hardware security module (HSM)</strong>.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4.2: Power and Disk Issues -->
+                    <section class="content-block">
+                        <h2 class="section-title">
+                            <i class="fas fa-bolt"></i>
+                            4.2 Power and Disk Issues
+                        </h2>
+
+                        <div class="subsection">
+                            <h3>4.2.1 Troubleshoot Power Issues</h3>
+                            <p>Computer components need a constant, stable supply of power to run. If the computer won't start, it is likely due to a power problem. When a computer is switched on, the power supply unit (PSU) converts AC input voltage to DC voltage, which powers the motherboard components and peripheral devices.</p>
+                            
+                            <p>To diagnose no power symptoms, check if the LEDs on the front panel are lit and if you can hear the fans. To isolate the cause of no power, try the following tests:</p>
+                            <ul>
+                                <li><strong>Check other equipment:</strong> Ensure other devices in the area are working to rule out a power circuit fault</li>
+                                <li><strong>Test the wall socket:</strong> Plug a known-good device into the wall socket</li>
+                                <li><strong>Verify PSU connections:</strong> Ensure the PSU is properly connected and all switches are "on"</li>
+                                <li><strong>Try another power cable:</strong> Check the plug's wiring and fuse with a multimeter</li>
+                                <li><strong>Disconnect extra devices:</strong> Remove devices like plug-in graphics cards</li>
+                                <li><strong>Test the PSU:</strong> Use a multimeter or power supply tester to check the PSU</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <strong>Warning:</strong> You must take appropriate safety measures before testing a live power supply. PC power supplies are NOT user serviceable. Never remove the cover of a power supply.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.2 Troubleshoot POST Issues</h3>
+                            <p>Once the CPU has been given the power good signal, the system firmware performs a <strong>power-on self-test (POST)</strong>. The POST is a diagnostic program that checks the hardware components required to boot the computer.</p>
+                            
+                            <p>If power is present but the computer does not start, try the following:</p>
+                            <ul>
+                                <li>Ask what has changed—system firmware updates may have failed</li>
+                                <li>Use the reset procedure</li>
+                                <li>Check cabling and connections—ensure all cables and adapter cards are correctly seated</li>
+                                <li>Check for faulty interfaces and devices—remove devices one at a time</li>
+                                <li>Check the PSU—there may be a fault preventing the power good signal</li>
+                                <li>Check for a faulty CPU or system firmware</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <h4>Common POST Beep Codes</h4>
+                                <table class="info-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Code</th>
+                                            <th>Meaning</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1 short beep</td>
+                                            <td>Normal POST - system is OK</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2 short beeps</td>
+                                            <td>POST error - error code shown on screen</td>
+                                        </tr>
+                                        <tr>
+                                            <td>No beep</td>
+                                            <td>Power supply, motherboard, or speaker problem</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Continuous beep</td>
+                                            <td>System memory modules or memory controller problem</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Repeating short beeps</td>
+                                            <td>Power supply fault or motherboard problem</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1 long, 1 short beep</td>
+                                            <td>Motherboard problem</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1 long, 2-3 short beeps</td>
+                                            <td>Video adapter error</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3 long beeps</td>
+                                            <td>Keyboard issue</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.3 Troubleshoot Boot Issues</h3>
+                            <p>After completing the POST, the system searches for boot devices in the order specified in the boot sequence. If no bootable device is found, an error message is displayed.</p>
+                            
+                            <p>If a fixed disk is not detected:</p>
+                            <ul>
+                                <li><strong>Power Check:</strong> Ensure the drive is powered and look for activity LEDs</li>
+                                <li><strong>Data Connections:</strong> Inspect data cables for damage and proper connection</li>
+                                <li><strong>UEFI/BIOS Settings:</strong> Confirm the drive is enabled and settings are correct</li>
+                                <li><strong>M.2/NVMe Drives:</strong> Ensure they are properly seated and detected</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.4 Troubleshoot Boot Sector Issues</h3>
+                            <p>If power and cabling issues are ruled out, suspect a problem with the device's boot sector and files. Corruption can occur due to disk faults, power failures, incorrect installation of multiple operating systems, or malware.</p>
+                            
+                            <div class="highlight-box">
+                                <h4>Boot Information Formatting: MBR and GPT</h4>
+                                <ul>
+                                    <li><strong>Master Boot Record (MBR):</strong> Located in the first sector of the partitioned disk, holds partition information and boot code</li>
+                                    <li><strong>GUID Partition Table (GPT):</strong> Provides more robust and flexible partitioning compared to MBR</li>
+                                </ul>
+                                
+                                <p>Damage to MBR or GPT can cause boot errors like "Boot device not found," "OS not found," or "Invalid drive specification."</p>
+                            </div>
+
+                            <p>Troubleshooting steps include:</p>
+                            <ul>
+                                <li>Check display connections</li>
+                                <li>Inspect boot errors</li>
+                                <li>Use antivirus boot disk if malware is suspected</li>
+                                <li>Utilize OS setup disk repair options</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.5 Troubleshoot OS Errors and Crash Screens</h3>
+                            <p>Common symptoms of errors after the boot device is found are usually due to software or device driver issues rather than hardware problems.</p>
+                            
+                            <p>One of the most common symptoms in Windows is the <strong>Blue Screen of Death (BSOD)</strong>. This crash screen indicates issues such as:</p>
+                            <ul>
+                                <li>System memory faults</li>
+                                <li>Hardware device or driver problems</li>
+                                <li>OS file corruption</li>
+                                <li>Overheating or power supply issues</li>
+                            </ul>
+
+                            <p>To troubleshoot a BSOD:</p>
+                            <ul>
+                                <li>Use a camera to scan the QR code displayed on the screen</li>
+                                <li>Check the System log for "BugCheck" events</li>
+                                <li>Use the first hex value to search for more information online</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> A blue screen is specific to Windows. macOS shows a spinning pinwheel for catastrophic failures. Linux displays a kernel panic or "Something has gone wrong" message.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.6 Troubleshoot Drive Availability</h3>
+                            <p>Hard disk drives (HDDs) are more prone to mechanical failure, while solid-state drives (SSDs) are generally more reliable but have limited lifespan due to memory cell wear.</p>
+                            
+                            <p>Common drive failure symptoms include:</p>
+                            <ul>
+                                <li><strong>Unusual noise (HDD):</strong> Loud grinding, clicking, or scraping sounds indicate mechanical failure</li>
+                                <li><strong>No LED status/activity:</strong> May indicate power or system issues</li>
+                                <li><strong>Constant LED activity (Disk Thrashing):</strong> Could indicate insufficient RAM or faulty processes</li>
+                                <li><strong>Bootable device not found:</strong> May point to file corruption or faulty drive</li>
+                                <li><strong>Missing drives in OS:</strong> Check if drive has been initialized, partitioned, and formatted</li>
+                                <li><strong>Read/Write failure:</strong> Signs of bad sectors on HDDs or bad blocks on SSDs</li>
+                                <li><strong>Audible alarms:</strong> Enterprise-level drives may have alarms for drive failure</li>
+                                <li><strong>Blue screen of death:</strong> Severe drive issues can cause system crashes</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <strong>Important:</strong> If you encounter any of these symptoms, back up data immediately and replace the drive to prevent data loss.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.7 Troubleshoot Drive Reliability and Performance</h3>
+                            <p>Most fixed disks have a self-diagnostic program called <strong>Self-Monitoring Analysis and Reporting Technology (S.M.A.R.T.)</strong>. S.M.A.R.T can alert the operating system if a failure is detected.</p>
+                            
+                            <p>If you suspect a drive is failing or experience performance issues, run advanced diagnostic tests. Most disk vendors provide utilities for testing drives, and you can also use Windows utilities to query SMART and run manual tests.</p>
+
+                            <p>Performance issues may be due to:</p>
+                            <ul>
+                                <li>Application load and general system resource issues</li>
+                                <li>File fragmentation (on HDDs)</li>
+                                <li>Limited remaining capacity</li>
+                                <li>Failing sectors (HDDs) or blocks (SSDs)</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> File recovery from an SSD is not usually possible without highly specialized tools.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.2.8 Troubleshoot RAID Failure</h3>
+                            <p><strong>Redundant Array of Independent Disks (RAID)</strong> is configured to protect data against the failure of a single disk. There are two main scenarios for RAID failure:</p>
+                            
+                            <ul>
+                                <li><strong>Device Failure:</strong> If one device fails, the volume will be "degraded" but data remains accessible</li>
+                                <li><strong>Array Failure:</strong> Most desktop RAID solutions can tolerate only one disk loss</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> RAID 0 has no redundancy. If one disk fails, the volume will stop working completely.
+                            </div>
+
+                            <p>Troubleshooting steps:</p>
+                            <ul>
+                                <li><strong>Unavailable Volume:</strong> Either more disks have failed than the array can tolerate, or the controller has failed</li>
+                                <li><strong>Controller Failure:</strong> Data should be recoverable, though there may be file corruption</li>
+                                <li><strong>Boot Process Issues:</strong> Use the RAID configuration utility to verify status</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <strong>Warning:</strong> When hot swapping, ensure you do not remove a healthy disk. Disk failure is usually indicated by a red LED. Always back up data beforehand.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4.3: System and Display Issues -->
+                    <section class="content-block">
+                        <h2 class="section-title">
+                            <i class="fas fa-desktop"></i>
+                            4.3 System and Display Issues
+                        </h2>
+
+                        <div class="subsection">
+                            <h3>4.3.1 Troubleshoot Component Issues</h3>
+                            <p>Symptoms like system lockups, random shutdowns, continuous rebooting, OS blue screen/kernel panic errors, and application crashes can be challenging to diagnose. These issues are often caused by software problems, disk/file corruption, or malware.</p>
+                            
+                            <p>Diagnostic steps:</p>
+                            <ul>
+                                <li><strong>Eliminate Software Issues:</strong> Ensure software, disk/file corruption, and malware are not the causes</li>
+                                <li><strong>Identify Patterns:</strong> Determine if the problem follows a pattern (e.g., thermal issues after running for a while)</li>
+                                <li><strong>Check Power Supply:</strong> Verify stable voltages to the system</li>
+                                <li><strong>Suspect Hardware:</strong> Consider problems with memory, CPU, or motherboard</li>
+                                <li><strong>Observe Physical Symptoms:</strong> Look for physical symptoms to identify issues</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.3.2 Overheating</h3>
+                            <p>Excessive heat can easily damage sensitive computer circuitry. If a system feels hot to the touch, check for overheating issues. Unusual odors, such as burning smells or smoke, usually indicate overheating.</p>
+                            
+                            <p>Techniques for diagnosing and correcting overheating:</p>
+                            <ul>
+                                <li><strong>Temperature Sensors:</strong> Use internal temperature sensors accessible via driver or management software</li>
+                                <li><strong>CPU Fan:</strong> Ensure the CPU fan is working properly and adequately sized</li>
+                                <li><strong>Heat Sink:</strong> Verify proper fitting and clean/replace thermal paste if necessary</li>
+                                <li><strong>Blanking Plates:</strong> Use plates to cover holes and maintain proper airflow</li>
+                                <li><strong>Environment:</strong> Ensure the room is not unusually warm or dusty</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <strong>Warning:</strong> CPUs and other components heat up during operation. Handle internal components carefully to avoid burns.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.3.3 Physical Damage</h3>
+                            <p>Physical damage typically affects peripherals, ports, and cables. Damage to other components is more likely if the unit has been in transit.</p>
+                            
+                            <p>Motherboard issues to be aware of:</p>
+                            <ul>
+                                <li><strong>Electrostatic Discharge (ESD), Electrical Spikes, or Overheating:</strong> Can damage soldered chips and components</li>
+                                <li><strong>Careless Insertion:</strong> Can damage pins on integrated connectors</li>
+                                <li><strong>Dirt and Chip Creep:</strong> Can cause adapter cards to work loose over time</li>
+                            </ul>
+
+                            <p>Visible signs of damage include:</p>
+                            <ul>
+                                <li><strong>Liquid Spills:</strong> Look for signs of liquid damage or dust clogging</li>
+                                <li><strong>Scorch Marks and Capacitor Swelling:</strong> Blown components may leave scorch marks; swollen capacitors indicate damage</li>
+                            </ul>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.3.4 Troubleshoot Performance Issues</h3>
+                            <p>Performance issues are challenging to diagnose due to their varied causes. Use a structured approach:</p>
+                            
+                            <ul>
+                                <li><strong>Check for overheating:</strong> High temperatures can cause throttling</li>
+                                <li><strong>Check for misconfigurations:</strong> Verify compatibility of new components</li>
+                                <li><strong>Verify the problem:</strong> Use diagnostic tests to compare performance against baselines</li>
+                                <li><strong>Rule out software/configuration/networking issues:</strong> Users might describe performance as sluggish due to configuration problems</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> A bottleneck occurs when an underperforming component slows down the entire system. For example, a PC with fast components may still be sluggish if using an HDD instead of an SSD.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.3.5 Troubleshoot Inaccurate System Date/Time</h3>
+                            <p>Accurate timekeeping is crucial for computers. The <strong>real-time clock (RTC)</strong> tracks date and time, powered by a coin-cell lithium battery (usually CR2032) when the computer is off.</p>
+                            
+                            <p>If the time in system setup is incorrect, it may signal a failing RTC battery, which should be replaced with the same type. This battery is often called the "CMOS battery" because older systems stored settings in CMOS RAM.</p>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> Modern systems frequently use Network Time Protocol (NTP) to sync time with network clocks.
+                            </div>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.3.6 Troubleshoot Missing Video Issues</h3>
+                            <p>If no image is displayed on the monitor or projector, first ensure the display device is plugged in and turned on. Verify the monitor is not in standby mode.</p>
+                            
+                            <p><strong>Physical Cabling Issues:</strong></p>
+                            <ul>
+                                <li>Check cable and connectors between video card and monitor</li>
+                                <li>Ensure cables are securely connected and not damaged</li>
+                                <li>Verify cable specification matches application requirements</li>
+                                <li>Check cable and port compatibility with newer technologies</li>
+                            </ul>
+
+                            <p><strong>Burnt-Out-Bulb Issues:</strong></p>
+                            <p>Video projectors use high-intensity bulbs that have limited lifespan. Signs of failing bulb include dimming images and bulb health warnings. A completely failed bulb may produce a popping sound and show scorch marks.</p>
+
+                            <div class="warning-box">
+                                <strong>Warning:</strong> Projector bulbs get extremely hot and become fragile when heated. Always allow full cooling before handling.
+                            </div>
+
+                            <p><strong>Intermittent Projector Shutdown:</strong></p>
+                            <p>Typically caused by overheating. Ensure fans work properly, ventilation is clear, vents aren't blocked, and ambient temperature is within operating range.</p>
+                        </div>
+
+                        <div class="subsection">
+                            <h3>4.3.7 Troubleshoot Video Quality Issues</h3>
+                            <p>Video quality issues can result from problems with the display or input source. Common issues include:</p>
+                            
+                            <ul>
+                                <li><strong>Dim image:</strong> Check OSD to adjust brightness/contrast; power-saving modes may reduce brightness</li>
+                                <li><strong>Fuzzy image:</strong> Often due to resolution mismatch between output and display's native resolution</li>
+                                <li><strong>Flashing screen:</strong> Check video cable connections; may indicate failing backlight components</li>
+                                <li><strong>Dead pixels:</strong> Stuck (bright) or dead (black) pixels in flat-panel displays</li>
+                                <li><strong>Display burn-in:</strong> Static images displayed too long leave ghost images</li>
+                                <li><strong>Incorrect color display:</strong> May require color calibration for accurate reproduction</li>
+                                <li><strong>Audio issues:</strong> HDMI and DisplayPort transmit audio; DVI and VGA do not</li>
+                                <li><strong>Sizing issues:</strong> Screen appears stretched, compressed, or has black bars</li>
+                                <li><strong>Distorted image:</strong> Wavy or geometric warping, like pincushion effects</li>
+                            </ul>
+
+                            <div class="note-box">
+                                <strong>Note:</strong> A TFT/LED monitor uses an LED backlight to illuminate the image. In an OLED, each pixel provides its own illumination.
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="chapter-nav">
+                    <a href="../003/index.html">← Previous: Chapter 3</a> | 
+                    <a href="../../index.html">Back to Home</a> | 
+                    <span>Chapter 4: System Configuration & Hardware Troubleshooting</span> | 
+                    <a href="../005/index.html">Next: Chapter 5 →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-desktop"></i>
+                    <span>CompTIA A+ Tutorial</span>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 CompTIA A+ Certification Tutorial. Created for educational purposes.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/presentation.js"></script>
+</body>
+</html>
